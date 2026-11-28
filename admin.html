@@ -450,6 +450,12 @@ body.lb-open{overflow:hidden}
 
 /* global-hidden */
 [hidden]{display:none!important}
+.dash-nav .nav-btn span{font-size:9.5px!important;letter-spacing:-.2px}.dash-nav .nav-btn{padding-inline:1px!important}
+.bar-row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.bar-l{flex:0 0 96px;color:#0d2b45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-t{flex:1;height:10px;background:#e8f0f8;border-radius:6px;overflow:hidden}
+.bar-t i{display:block;height:100%;background:#1366ac;border-radius:6px}
+.bar-row b{min-width:28px;text-align:end;color:#0d2b45}
 
 body{background:#f7fafd}
 .admin{padding:0}
@@ -651,9 +657,10 @@ window.SUPABASE_CONFIG = {
     ["sched", "الجدول", "M4 6h16v14H4zM4 11h16", "M8 3v4M16 3v4"],
     ["regs", "تسجيلات", "M6 4h12v16H6z", "M9 9h6M9 13h6M9 17h4"],
     ["videos", "فيديوهات", "M4 6h11v12H4z", "M15 9.5l5-3v11l-5-3"],
+    ["stats", "الأرقام", "M5 20V11M12 20V5M19 20v-7", "M3 20h18"],
     ["board", "الإدارة", "M12 4.2a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8z", "M5.2 20c0-3.2 3-5.4 6.8-5.4s6.8 2.2 6.8 5.4"]
   ];
-  var VIEWS = ["home", "act", "comp", "draw", "sched", "regs", "videos", "board"];
+  var VIEWS = ["home", "act", "comp", "draw", "sched", "regs", "videos", "stats", "board"];
 
   function svg(paths, cls) {
     return '<svg viewBox="0 0 24 24" class="' + (cls || "") + '" aria-hidden="true">' +
@@ -765,7 +772,7 @@ window.SUPABASE_CONFIG = {
     window.scrollTo(0, 0);
     var map = {
       home: loadHome, comp: loadComps, draw: loadDraw, sched: loadSched,
-      regs: loadRegs, videos: loadVideos, board: loadBoard
+      regs: loadRegs, videos: loadVideos, board: loadBoard, stats: function () { if (window.__loadStats) window.__loadStats(); }
     };
     if (map[id]) { try { map[id](); } catch (e) {} }
   }
@@ -800,6 +807,7 @@ window.SUPABASE_CONFIG = {
       '<section class="view" id="tab-sched" hidden></section>' +
       '<section class="view" id="tab-regs" hidden></section>' +
       '<section class="view" id="tab-videos" hidden></section>' +
+      '<section class="view" id="tab-stats" hidden></section>' +
       '<section class="view" id="tab-board" hidden></section>' +
       "</main>" +
       '<nav class="dash-nav">' + navHtml + "</nav>" +
@@ -826,6 +834,7 @@ window.SUPABASE_CONFIG = {
     regsTab(client);
     videosTab(client);
     boardTab(client);
+    statsTab(client);
 
     loadHome();
     loadComps();
@@ -1468,6 +1477,63 @@ window.SUPABASE_CONFIG = {
 
 
   /* ---------- الفيديوهات ---------- */
+  /* ---------- الإحصائيات (بدون بيانات شخصية) ---------- */
+  var CNAMES = {};
+  try {
+    var dn = new Intl.DisplayNames(["ar"], { type: "region" });
+    CNAMES.get = function (c) { try { return dn.of(c) || c; } catch (e) { return c; } };
+  } catch (e) { CNAMES.get = function (c) { return c; }; }
+  function statsTab(client) {
+    var box = document.getElementById("tab-stats");
+    box.innerHTML =
+      '<div class="panel"><h2>إحصائيات الموقع</h2>' +
+      '<p class="note">بتتحسب من غير ما نخزن أي اسم أو IP. الدولة تقريبية.</p>' +
+      '<div class="stats">' +
+      statCard("st-tv", "زيارات النهارده", ["M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"]) +
+      statCard("st-tu", "زوّار النهارده", ["M12 4.2a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8z", "M5.2 20c0-3.2 3-5.4 6.8-5.4s6.8 2.2 6.8 5.4"]) +
+      statCard("st-av", "كل الزيارات", ["M5 20V11M12 20V5M19 20v-7", "M3 20h18"]) +
+      statCard("st-au", "كل الزوّار", ["M12 4.2a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8z", "M5.2 20c0-3.2 3-5.4 6.8-5.4s6.8 2.2 6.8 5.4"]) +
+      statCard("st-yt", "ضغطات اشترك يوتيوب", ["M4 6h11v12H4z", "M15 9.5l5-3v11l-5-3"]) +
+      "</div>" +
+      '<p id="st-msg" class="note"></p></div>' +
+      '<div class="panel"><h3>آخر ١٤ يوم</h3><div id="st-daily"></div></div>' +
+      '<div class="panel"><h3>الدول</h3><div id="st-ctry"></div></div>' +
+      '<div class="panel"><h3>أكتر الأقسام مشاهدة</h3><div id="st-pages"></div></div>' +
+      '<div class="panel"><h3>الإعلانات والأرباح</h3>' +
+      '<p class="note">نقرات الإعلانات والأرباح بتظهر عند Adsterra بس، ومش ينفع نحسبها من عندنا.</p>' +
+      '<a class="btn-sm primary" href="https://publishers.adsterra.com/" target="_blank" rel="noopener">افتح إحصائيات Adsterra</a>' +
+      '<p class="note">عدد مشتركين اليوتيوب بتشوفه من يوتيوب ستوديو. هنا بنعد ضغطات زرار الاشتراك في الموقع بس.</p>' +
+      '<a class="btn-sm" href="https://studio.youtube.com/" target="_blank" rel="noopener">يوتيوب ستوديو</a></div>';
+    function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = (v == null ? "0" : String(v)); }
+    function bars(id, rows, label) {
+      var e = document.getElementById(id); if (!e) return;
+      if (!rows.length) { e.innerHTML = '<p class="note">لسه مفيش بيانات.</p>'; return; }
+      var max = 1; rows.forEach(function (r) { if (r.v > max) max = r.v; });
+      e.innerHTML = rows.map(function (r) {
+        return '<div class="bar-row"><span class="bar-l">' + esc(r.l) + '</span><span class="bar-t"><i style="width:' +
+          Math.max(4, Math.round(r.v * 100 / max)) + '%"></i></span><b>' + r.v + "</b></div>";
+      }).join("");
+    }
+    var PAGE = { "/": "الصفحة الرئيسية", "#activities": "الأنشطة", "#albums": "ألبومات الصور", "#games": "الألعاب", "#facebook": "فيسبوك", "#competitions": "المسابقات", "#videos": "الفيديوهات", "#board": "مجلس الإدارة", "#schedule": "الجدول", "#join": "الاشتراك", "#about": "عن المركز", "#contact": "تواصل", "#privacy": "الخصوصية" };
+    window.__loadStats = function () {
+      var m = document.getElementById("st-msg"); m.className = "note"; m.textContent = "بنحمّل…";
+      client.rpc("stats_summary", { p_days: 14 }).then(function (res) {
+        if (res.error || !res.data) {
+          m.className = "err";
+          m.textContent = /PGRST202|Could not find/i.test(String(res.error && (res.error.code + res.error.message)))
+            ? "لازم تشغّل stats.sql في Supabase الأول." : "حصلت مشكلة: " + (res.error ? res.error.message : "");
+          return;
+        }
+        var d = res.data; m.textContent = "";
+        set("st-tv", d.today_views); set("st-tu", d.today_unique); set("st-av", d.total_views);
+        set("st-au", d.total_unique); set("st-yt", d.yt_total || 0);
+        bars("st-daily", (d.daily || []).map(function (r) { return { l: String(r.day).slice(5), v: r.views }; }));
+        bars("st-ctry", (d.countries || []).map(function (r) { return { l: r.country === "??" ? "غير معروف" : CNAMES.get(r.country), v: r.visitors }; }));
+        bars("st-pages", (d.pages || []).map(function (r) { return { l: PAGE[r.path] || r.path, v: r.views }; }));
+      });
+    };
+  }
+
   function videosTab(client) {
     var box = document.getElementById("tab-videos");
     box.innerHTML =
