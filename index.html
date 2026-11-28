@@ -139,14 +139,14 @@ footer p{margin:10px 0 0;line-height:1.8}
 
 /* الشات */
 .chat-fab{
-  position:fixed;inset-inline-start:16px;bottom:16px;z-index:40;
+  position:fixed;inset-inline-start:auto;inset-inline-end:16px;bottom:16px;z-index:40;
   display:flex;align-items:center;justify-content:center;
   width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;
   background:var(--blue);color:#fff;font-size:24px;line-height:1;
   box-shadow:0 10px 24px rgba(19,102,172,.35);
 }
 .chat-panel{
-  position:fixed;inset-inline-start:12px;bottom:84px;z-index:41;
+  position:fixed;inset-inline-start:auto;inset-inline-end:12px;bottom:84px;z-index:41;
   width:min(340px,calc(100vw - 24px));
   max-height:min(70vh,520px);
   display:none;flex-direction:column;
@@ -167,12 +167,153 @@ footer p{margin:10px 0 0;line-height:1.8}
 .chat-form input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13.5px;font-family:inherit}
 .chat-form button{border:0;background:var(--blue);color:#fff;border-radius:999px;padding:0 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 
+/* لوحة التحكم */
+.admin h1{font-size:24px;margin:22px 0 6px}
+.admin .muted{color:var(--ink-2);font-size:13.5px;margin:0 0 18px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:#fff}
+.panel h2{font-size:16px;margin:0 0 10px}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;color:var(--ink-2);font-weight:600}
+.field input{border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:14px;font-family:inherit;background:#fff;width:100%}
+.btn-sm{min-height:42px;padding:0 18px;font-size:13.5px;border-radius:999px;border:0;font-family:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:#fff}
+.danger{background:#fff;color:#b3261e;border:1px solid #f0c4c0}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.list .t{flex:1;font-size:13.5px;font-weight:600}
+.list .tag{font-size:11.5px;color:var(--blue);font-weight:700;display:block}
+pre{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;font-size:11px;direction:ltr;text-align:left;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.note{font-size:12.5px;color:var(--ink-2);line-height:1.8}
+.ok{color:#2f7f6c;font-size:13px;font-weight:700}
+.err{color:#b3261e;font-size:13px;font-weight:700}
+
+/* الألعاب */
+.game-tabs{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
+.game-tab{border:1px solid var(--line);background:#fff;color:var(--blue-deep);font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer}
+.game-tab.is-on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.game-card{background:var(--wash);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.game-card[hidden]{display:none}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--ink-2);font-weight:700;flex-wrap:wrap}
+.game-q{font-size:19px;font-weight:800;color:var(--blue-ink);margin:10px 0 14px;line-height:1.6}
+.game-opts{display:grid;gap:9px}
+.game-opt{display:block;width:100%;text-align:right;font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--ink);cursor:pointer}
+.game-opt.ok{background:#e8f7ec;border-color:#2e9e4f;color:#1d6b34}
+.game-opt.bad{background:#fdeceb;border-color:#d64b41;color:#a12b22}
+.game-opt:disabled{cursor:default}
+.game-end{text-align:center}
+.game-score{font-size:34px;font-weight:900;color:var(--blue);margin:6px 0;line-height:1.2}
+.game-msg{font-weight:700;color:var(--blue-ink);margin:6px 0}
+.game-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.mem-card{aspect-ratio:1/1;border-radius:14px;border:1.5px solid var(--line);background:var(--blue);color:#fff;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mem-card.flip{background:#fff;color:var(--ink)}
+.mem-card.done{background:var(--yellow);color:var(--blue-ink);border-color:var(--yellow)}
+.ad-ph{display:block}
+
+.sport-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0 4px}
+@media(min-width:640px){.sport-grid{grid-template-columns:repeat(3,1fr)}}
+.sport-chip{display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-weight:700;font-size:13.5px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;color:var(--blue-ink);cursor:pointer}
+.sport-chip small{font-weight:600;font-size:11px;color:var(--ink-2)}
+.sport-icon{font-size:24px;line-height:1.2}
+@media (max-width:360px){.sport-grid{grid-template-columns:repeat(2,1fr)}}
+
+.btn-line{background:#fff;border:1.5px solid var(--line);color:var(--blue-deep)}
+.ic{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-6px}
+.ic-sm{width:18px;height:18px;vertical-align:-4px;stroke-width:2}
+.sport-chip .ic{color:var(--blue);margin-bottom:2px}
+.mem-card .ic{width:30px;height:30px;vertical-align:0}
+.mem-card.flip .ic,.mem-card.done .ic{color:var(--blue-deep)}
+
+/* المسابقات */
+.comp-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.comp-grid{grid-template-columns:repeat(2,1fr)}}
+.comp-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.comp-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.comp-card h3{margin:0;font-size:17px;color:var(--blue-ink)}
+.comp-card p{margin:8px 0 0;color:var(--ink-2);font-size:14.5px}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge-open{background:#e8f7ec;color:#1d6b34}
+.badge-closed{background:#f1f3f6;color:#5b6673}
+.winner{margin-top:10px!important;font-weight:800;color:var(--blue)!important}
+
+/* الجدول */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.sched{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.sched td,.sched th{word-break:break-word}
+.sched th,.sched td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+.sched th{background:var(--wash);color:var(--blue-deep);font-weight:800;font-size:13.5px}
+.sched tr:last-child td{border-bottom:0}
+
+/* التسجيل */
+.join-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:820px){.join-grid{grid-template-columns:1.2fr 1fr}}
+.join-form .field{margin-bottom:10px}
+.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:5px;color:var(--blue-deep)}
+.field input,.field select,.field textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(19,102,172,.25);border-color:var(--blue)}
+.join-form{position:relative}
+.trap{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;opacity:0}
+.steps{margin:8px 0 0;padding-inline-start:20px;color:var(--ink-2);font-size:14.5px}
+.steps li{margin-bottom:6px}
+.note.small{font-size:12.5px;color:var(--ink-2)}
+
+@media(max-width:480px){.sched th:nth-child(1),.sched td:nth-child(1){width:22%}.sched th:nth-child(2),.sched td:nth-child(2){width:22%}.sched th:nth-child(4),.sched td:nth-child(4){width:22%}}
+
+/* نافذة يوتيوب */
+.yt-pop{position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:84px;z-index:39;max-width:360px;margin:0 auto;
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(13,43,69,.18)}
+.yt-pop[hidden]{display:none}
+.yt-close{position:absolute;inset-inline-end:8px;top:6px;background:transparent;border:0;font-size:22px;line-height:1;color:var(--ink-2);cursor:pointer;padding:4px 8px}
+.yt-row{display:flex;align-items:center;gap:10px;padding-inline-end:24px}
+.yt-ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:#ff0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.yt-txt{display:flex;flex-direction:column;line-height:1.4}
+.yt-txt strong{font-size:14.5px;color:var(--blue-ink)}
+.yt-txt span{font-size:12.5px;color:var(--ink-2)}
+.yt-btn{margin-top:10px;width:100%;min-height:42px}
+@media(min-width:760px){.yt-pop{inset-inline-start:auto;inset-inline-end:20px;max-width:330px}}
+
+/* سياسة الخصوصية */
+.prose{max-width:70ch}
+.prose h3{margin:18px 0 6px;font-size:16px;color:var(--blue-ink)}
+.prose p{margin:0 0 8px;color:var(--ink-2);font-size:14.5px;line-height:1.8}
+.foot-links{margin-top:8px!important}
+.foot-links a{color:#fff;text-decoration:underline;font-size:13.5px}
+
+/* رسالة الكوكيز */
+.cookie-bar{position:fixed;inset-inline:0;bottom:0;z-index:45;background:#0d2b45;color:#fff;
+  padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;box-shadow:0 -6px 20px rgba(13,43,69,.25)}
+.cookie-bar[hidden]{display:none}
+.cookie-bar p{margin:0;flex:1 1 240px;line-height:1.7;color:#e6eef7}
+.cookie-bar a{color:var(--yellow)}
+.cookie-actions{display:flex;gap:8px;flex:0 0 auto}
+.cookie-btn{padding:9px 16px;border-radius:999px;font:inherit;font-weight:700;font-size:13px;border:0;cursor:pointer}
+.cookie-btn.yes{background:var(--yellow);color:#12324d}
+.cookie-btn.no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+body.cookie-open .chat-fab{bottom:calc(var(--cookie-h,120px) + 14px)}
+body.cookie-open .yt-pop{bottom:calc(var(--cookie-h,120px) + 84px)}
+
 </style>
 <link rel="icon" href="data:image/jpeg;base64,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">
-<!-- AdSense: الحساب ca-pub-3370858025813632. الإعلانات تظهر بعد موافقة جوجل على الموقع. -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3370858025813632" crossorigin="anonymous"></script>
+<!-- كود شبكة الإعلانات (لما نختارها) بيتحط هنا. -->
+<link rel="preconnect" href="https://www.youtube.com">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-football" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.2 16 10.1l-1.5 4.7h-5L8 10.1z"/><path d="M12 3.2v4M18.9 9.6l-2.9.5M5.1 9.6l2.9.5M16.7 18.6l-1.9-2.4M7.3 18.6l1.9-2.4"/></symbol>
+  <symbol id="ic-basket" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/><path d="M6 5.2c3.4 3.4 3.4 10.2 0 13.6M18 5.2c-3.4 3.4-3.4 10.2 0 13.6"/></symbol>
+  <symbol id="ic-swim" viewBox="0 0 24 24"><circle cx="16.6" cy="7.4" r="1.9"/><path d="M3 11.6c2.4-2 4.3-2 6.3-.4l2.6 2c1.4 1.1 3 1 4.4-.2l1.7-1.4"/><path d="M3 16.6c2.2-1.6 4.2-1.6 6.3 0s4.1 1.6 6.2 0 4.1-1.6 5.5-.6"/><path d="M3 20.6c2.2-1.6 4.2-1.6 6.3 0s4.1 1.6 6.2 0 4.1-1.6 5.5-.6"/></symbol>
+  <symbol id="ic-karate" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2"/><path d="M12 6.6v5.2M12 8.4 8.2 11M12 8.4l3.8 2.6M12 11.8 9.4 17.4M12 11.8l2.6 5.6M7.4 17.4h3.4M13.2 17.4h3.4"/></symbol>
+  <symbol id="ic-kick" viewBox="0 0 24 24"><path d="M8 9.2a4.4 4.4 0 0 1 8.8 0v2.9a2.3 2.3 0 0 1-1.3 2.1v3.3H9.3v-3.3A2.3 2.3 0 0 1 8 12.1z"/><path d="M9.3 17.5v2.9h5.4v-2.9"/></symbol>
+  <symbol id="ic-judo" viewBox="0 0 24 24"><rect x="3.2" y="10.2" width="17.6" height="3.6" rx="1.2"/><path d="M8.6 10.2V6.8M15.4 10.2V6.8M8.6 13.8v3.6M15.4 13.8v3.6"/></symbol>
+  <symbol id="ic-gym" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="1.9"/><path d="M12 6.7v4.6M12 8.6 7.6 10.2M12 8.6l4.4 1.6M12 11.3 9.6 16.6M12 11.3l2.4 5.3M5.4 19.4h13.2"/></symbol>
+  <symbol id="ic-taekwondo" viewBox="0 0 24 24"><circle cx="10.6" cy="4.4" r="1.9"/><path d="M10.6 6.3v4.8M10.6 8.2 7.2 10M10.6 8.2l3.4 1.4M10.6 11.1 15.4 12.6l1.8 3M10.6 11.1 9.4 16.6M6.6 20.2h4.4"/></symbol>
+  <symbol id="ic-tabletennis" viewBox="0 0 24 24"><circle cx="10" cy="9" r="5.4"/><path d="M13.8 12.8 20 19"/><circle cx="18.6" cy="5.8" r="1.6"/></symbol>
+  <symbol id="ic-boxing" viewBox="0 0 24 24"><path d="M6 10.5A3.5 3.5 0 0 1 9.5 7h1A3.5 3.5 0 0 1 14 10.5V13a2.5 2.5 0 0 1-1.2 2.1V18H7.2v-2.9A2.5 2.5 0 0 1 6 13z"/><path d="M14.4 12.6a2.8 2.8 0 0 1 2.8-2.6h.4A2.9 2.9 0 0 1 20.5 13v1.2a2 2 0 0 1-1 1.8V18h-5.1"/><path d="M7.2 18h6.8"/></symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5.4v1.6A2.6 2.6 0 0 0 8 9.2M16 5h2.6v1.6A2.6 2.6 0 0 1 16 9.2"/><path d="M12 12v4.4M8.6 20h6.8l-.8-3.6H9.4z"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></symbol>
+</svg>
+
 
 <header class="top">
   <div class="top-inner">
@@ -183,7 +324,10 @@ footer p{margin:10px 0 0;line-height:1.8}
     </div>
     <nav class="top-nav" aria-label="أقسام الموقع">
       <a href="#activities">الأنشطة</a>
-      <a href="#about">عن المركز</a>
+      <a href="#games">ألعاب</a>
+      <a href="#competitions">مسابقات</a>
+      <a href="#schedule">الجدول</a>
+      <a href="#join">اشترك</a>
       <a href="#contact">تواصل معانا</a>
     </nav>
   </div>
@@ -216,6 +360,53 @@ footer p{margin:10px 0 0;line-height:1.8}
   </div>
 </section>
 
+<section id="games">
+  <div class="wrap">
+    <h2>ألعاب رياضية</h2>
+    <p class="sub">اختار رياضتك وجاوب خمس أسئلة، أو العب لعبة الذاكرة. كلها من الموبايل من غير تحميل.</p>
+
+    <div class="game-tabs" role="tablist" aria-label="الألعاب">
+      <button class="game-tab is-on" id="tab-quiz" type="button" role="tab" aria-selected="true">تحدي الرياضة</button>
+      <button class="game-tab" id="tab-memory" type="button" role="tab" aria-selected="false">لعبة الذاكرة</button>
+    </div>
+
+    <div class="game-card" id="game-quiz">
+      <div id="quiz-inner"></div>
+    </div>
+
+    <div class="game-card" id="game-memory" hidden>
+      <div class="game-top"><span id="mem-moves">الحركات: ٠</span><span id="mem-best"></span></div>
+      <div class="mem-grid" id="mem-grid"></div>
+      <div class="game-actions"><button class="btn btn-line" id="mem-reset" type="button">لعبة جديدة</button></div>
+    </div>
+
+    <div class="ad">
+      <div class="ad-ph"><b>مساحة إعلان</b><span>بتتفعّل بعد ربط شبكة الإعلانات</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="competitions" hidden>
+  <div class="wrap">
+    <h2>مسابقات المركز</h2>
+    <p class="sub">مسابقات بيديرها المركز، ونتايج السحب بتظهر هنا.</p>
+    <div class="comp-grid" id="comp-list"></div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <h2>جدول الأنشطة</h2>
+    <p class="sub">مواعيد الأنشطة في المركز. الجدول بيتحدث من لوحة التحكم.</p>
+    <div class="table-wrap">
+      <table class="sched">
+        <thead><tr><th>اليوم</th><th>الوقت</th><th>النشاط</th><th>المكان</th></tr></thead>
+        <tbody id="sched-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <div class="wrap">
     <h2>عن المركز</h2>
@@ -240,9 +431,7 @@ footer p{margin:10px 0 0;line-height:1.8}
 <div class="wrap">
   <div class="ad">
     <!-- بعد موافقة AdSense: الصق كود وحدة الإعلان هنا مكان العنصر اللي تحت، وحط رقم data-ad-slot -->
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3370858025813632" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <b>مساحة إعلان</b>
-    <span>بتظهر بعد موافقة جوجل على الموقع</span>
+    <div class="ad-ph"><b>مساحة إعلان</b><span>بتتفعّل بعد ربط شبكة الإعلانات</span></div>
   </div>
 </div>
 
@@ -265,6 +454,43 @@ footer p{margin:10px 0 0;line-height:1.8}
   </div>
 </section>
 
+<section id="join">
+  <div class="wrap">
+    <h2>اشترك في المركز</h2>
+    <p class="sub">ابعت بياناتك وهنكلمك في مواعيد العمل. التسجيل مجاني، والاشتراك بيتدفع في المركز.</p>
+    <div class="join-grid">
+      <form class="card join-form" id="join-form">
+        <div class="field"><label for="j-name">الاسم</label><input id="j-name" required placeholder="اسمك بالكامل"></div>
+        <div class="field"><label for="j-age">السن</label><input id="j-age" type="number" min="5" max="70" inputmode="numeric" placeholder="مثال: ١٦"></div>
+        <div class="field"><label for="j-phone">التليفون</label><input id="j-phone" type="tel" required inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></div>
+        <div class="field"><label for="j-sport">الرياضة اللي تحبها</label>
+          <select id="j-sport">
+            <option value="">اختار</option>
+            <option>كرة قدم</option><option>كرة سلة</option><option>سباحة</option><option>كاراتيه</option>
+            <option>كيك بوكس</option><option>جودو</option><option>جمباز</option><option>تايكوندو</option>
+            <option>تنس طاولة</option><option>ملاكمة</option><option>أنشطة ثقافية</option><option>أخرى</option>
+          </select>
+        </div>
+        <div class="field"><label for="j-note">ملاحظات (اختياري)</label><input id="j-note" placeholder="أي حاجة تحب تقولها"></div>
+        <input type="text" id="j-trap" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary" type="submit" id="join-btn">ابعت الطلب</button>
+        <p class="note" id="join-msg"></p>
+        <p class="note small">بياناتك بتوصل لإدارة المركز بس، ومش بتظهر على الموقع.</p>
+      </form>
+      <div class="card">
+        <h3>إزاي تشترك</h3>
+        <ol class="steps">
+          <li>ابعت البيانات من الفورم هنا.</li>
+          <li>هنكلمك على رقمك في مواعيد العمل (٥ م – ١٠ م).</li>
+          <li>تعالى المركز وكمّل الاشتراك.</li>
+        </ol>
+        <p class="sub">محتاج تعرف حاجة بسرعة؟ كلمنا على <a id="join-phone" href="tel:01222202696">01222202696</a>.</p>
+        <button class="btn btn-line" type="button" id="share-btn">ابعت الموقع لصاحبك</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <h2>تواصل معانا</h2>
@@ -283,11 +509,46 @@ footer p{margin:10px 0 0;line-height:1.8}
 
 <div class="wrap">
   <div class="ad">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3370858025813632" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <b>مساحة إعلان</b>
-    <span>بتظهر بعد موافقة جوجل على الموقع</span>
+    <div class="ad-ph"><b>مساحة إعلان</b><span>بتتفعّل بعد ربط شبكة الإعلانات</span></div>
   </div>
 </div>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>سياسة الخصوصية</h2>
+    <p class="sub">آخر تحديث: نوفمبر ٢٠٢٦</p>
+    <div class="prose">
+      <h3>مين إحنا</h3>
+      <p>الموقع ده بتاع مركز شباب الحرمين، المندرة قبلي، بجوار مسجد الفرج، الإسكندرية. لأي سؤال عن بياناتك: كلمنا على 01222202696.</p>
+
+      <h3>إيه البيانات اللي بتتجمع</h3>
+      <p><strong>فورم الاشتراك:</strong> لما تبعت طلب اشتراك، بناخد الاسم والسن ورقم التليفون والرياضة اللي تحبها وأي ملاحظات تكتبها. البيانات دي بتوصل لإدارة المركز بس، ومش بتظهر على الموقع، ومش بتتباع ولا بتتشارك مع أي حد تاني. بتفضل محفوظة لحد ما تطلب مسحها.</p>
+      <p><strong>مفيش حسابات للزوار:</strong> الموقع مش بيعمل حسابات للناس، ومش بيطلب منك تسجل دخول.</p>
+
+      <h3>الإعلانات والكوكيز</h3>
+      <p>الموقع بيعرض إعلانات من شبكة <strong>Adsterra</strong>. الشبكة دي وشركاؤها بيحطوا كوكيز ويقرأوها في المتصفح عشان يعرضوا إعلانات ويقيسوا عدد المشاهدات والنقرات، وممكن يستخدموا بيانات التصفح (زي الصفحات اللي تزورها) عشان يختاروا إعلانات مناسبة.</p>
+      <p>أول ما تدخل الموقع بتظهرلك رسالة كوكيز. لو اخترت "رفض الإعلانات"، بنشيل كود الإعلانات من الصفحة، وبتكمل تستخدم الموقع عادي من غير إعلانات مخصصة. تقدر تغيّر اختيارك في أي وقت بمسح بيانات الموقع من المتصفح.</p>
+
+      <h3>فيسبوك ويوتيوب</h3>
+      <p>فيه أقسام في الموقع بتحمّل محتوى من صفحة المركز على فيسبوك وقناة يوتيوب. الأقسام دي بتتواصل مع سيرفرات فيسبوك ويوتيوب، ولو انت مسجل دخول هناك ممكن يستخدموا الكوكيز بتاعتهم. استخدامك لفيسبوك ويوتيوب ليه سياساتهم هم، مش سياسة الموقع.</p>
+
+      <h3>اللي بيتخزن على جهازك</h3>
+      <p>بنخزن في متصفحك أفضل نتيجة في الألعاب، وإنك شفت رسالة الكوكيز ورسالة قناة يوتيوب، عشان ما نزعجكش كل مرة. ده مش بيتبعت لأي حد، وبيتمسح لما تمسح بيانات المتصفح.</p>
+
+      <h3>مين بيشوف البيانات</h3>
+      <p>بيانات فورم الاشتراك بتشوفها إدارة المركز بس. شركة الإعلانات بتشوف بيانات الكوكيز والتصفح زي ما شرحنا فوق. إحنا مش بنبيع بياناتك.</p>
+
+      <h3>حقوقك</h3>
+      <p>تقدر تطلب تعرف إيه البيانات المحفوظة عنك، أو تطلب تعديلها أو مسحها. كلمنا على 01222202696 وهنعملها.</p>
+
+      <h3>الأطفال</h3>
+      <p>الموقع لمركز شباب، وفيه أنشطة للناشئين. لو انت أقل من ١٨ سنة، ياريت تبعت طلب الاشتراك بموافقة ولي الأمر، ورقم التليفون اللي بتكتبه يبقى رقم حد كبير.</p>
+
+      <h3>تحديثات السياسة</h3>
+      <p>لو غيرنا حاجة في السياسة دي، بنحدّث التاريخ اللي فوق. استمرارك في استخدام الموقع بعد التحديث معناه إنك موافق على النسخة الجديدة.</p>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -299,8 +560,29 @@ footer p{margin:10px 0 0;line-height:1.8}
       </div>
     </div>
     <p>المندرة قبلي، بجوار مسجد الفرج، الإسكندرية — يوميًا من ٥ م حتى ١٠ م.</p>
+    <p class="foot-links"><a href="#privacy">سياسة الخصوصية</a></p>
   </div>
 </footer>
+
+<div class="cookie-bar" id="cookie-bar" hidden role="region" aria-label="كوكيز">
+  <p>الموقع بيستخدم كوكيز من شبكة الإعلانات (Adsterra) عشان يعرض إعلانات، ومن فيسبوك ويوتيوب في الأقسام بتاعتهم. تقدر ترفض الإعلانات وتكمل التصفح عادي. <a href="#privacy">التفاصيل في سياسة الخصوصية</a>.</p>
+  <div class="cookie-actions">
+    <button class="cookie-btn yes" id="cookie-yes" type="button">موافق</button>
+    <button class="cookie-btn no" id="cookie-no" type="button">رفض الإعلانات</button>
+  </div>
+</div>
+
+<div class="yt-pop" id="yt-pop" hidden role="dialog" aria-label="قناة يوتيوب">
+  <button class="yt-close" id="yt-close" type="button" aria-label="إغلاق">×</button>
+  <div class="yt-row">
+    <span class="yt-ic" aria-hidden="true">▶</span>
+    <div class="yt-txt">
+      <strong id="yt-title">تابعنا على يوتيوب</strong>
+      <span id="yt-sub">فيديوهات الأنشطة والمسابقات بتنزل على القناة.</span>
+    </div>
+  </div>
+  <a class="btn btn-primary yt-btn" id="yt-link" href="#" target="_blank" rel="noopener">اشترك في القناة</a>
+</div>
 
 <button class="chat-fab" id="chat-fab" aria-label="الدعم" aria-expanded="false">
   <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
@@ -319,6 +601,15 @@ footer p{margin:10px 0 0;line-height:1.8}
   </form>
 </div>
 
+
+<section id="admin-app" hidden class="admin">
+  <div class="wrap">
+    <h1>لوحة التحكم</h1>
+    <p class="muted">إضافة أنشطة وصور للموقع من الموبايل.</p>
+    <div id="admin-root"></div>
+  </div>
+</section>
+
 <script>
 /* بيانات الموقع — عدّل من هنا أو من صفحة لوحة التحكم */
 window.SITE = {
@@ -329,11 +620,21 @@ window.SITE = {
   phone: "01222202696",
   hours: "يوميًا من ٥ م حتى ١٠ م",
 
+  /* قناة اليوتيوب اللي بتظهر في النافذة اللي بتظهر مرة واحدة */
+  youtubeUrl: "https://youtube.com/@noureldinesalah19",
+  youtubeTitle: "تابعنا على يوتيوب",
+  youtubeSub: "فيديوهات الأنشطة والمسابقات بتنزل على القناة.",
+
   /* رابط صفحة الفيسبوك. حط الرابط هنا (مثال: https://www.facebook.com/xxxx) وبيظهر آخر منشوراتها تلقائيًا */
   facebookPageUrl: "https://www.facebook.com/AlHaramainYouthCenter",
 
   /* الأنشطة: كل نشاط { title, tag, image }. image رابط صورة أو مسار ملف في الموقع */
   activities: [],
+
+  /* جدول الأنشطة الأسبوعي — بيتعدل من لوحة التحكم. ده الافتراضي لو القاعدة لسه مربوطة */
+  schedule: [
+    { day: "كل يوم", time: "٥ م – ١٠ م", activity: "أنشطة المركز المتنوعة", place: "مقر المركز" }
+  ],
 
   /* أسئلة الشات بوت. عدّل الأسئلة والأجوبة من هنا */
   faq: [
@@ -409,6 +710,7 @@ window.SUPABASE_CONFIG = {
 
   var activitiesSection = $("activities");
   var heroActivitiesBtn = document.querySelector('.actions a[href="#activities"]');
+  var navActivities = document.querySelector('.top-nav a[href="#activities"]');
 
   function renderGallery(items) {
     if (!gallery) return;
@@ -420,10 +722,12 @@ window.SUPABASE_CONFIG = {
       /* مفيش صور لسه: بنخفي القسم بدل ما يبان فاضي، وزر الهيرو يودّي على صور الفيسبوك */
       if (activitiesSection) activitiesSection.hidden = true;
       if (heroActivitiesBtn) heroActivitiesBtn.setAttribute("href", "#facebook");
+      if (navActivities) navActivities.setAttribute("href", "#facebook");
       return;
     }
     if (activitiesSection) activitiesSection.hidden = false;
     if (heroActivitiesBtn) heroActivitiesBtn.setAttribute("href", "#activities");
+    if (navActivities) navActivities.setAttribute("href", "#activities");
     if (empty) empty.hidden = true;
     if (count) count.textContent = items.length + " صور";
     gallery.innerHTML = items.map(function (a) {
@@ -484,16 +788,6 @@ window.SUPABASE_CONFIG = {
           clearInterval(iv);
         }
       }, 1000);
-    }
-  })();
-
-  /* ---------- إعلانات AdSense ---------- */
-  (function ads() {
-    var slots = document.querySelectorAll("ins.adsbygoogle");
-    for (var i = 0; i < slots.length; i++) {
-      if (slots[i].getAttribute("data-ad-slot")) {
-        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-      }
     }
   })();
 
@@ -584,6 +878,1068 @@ window.SUPABASE_CONFIG = {
       answer(t);
     });
   }
+})();
+
+/* ---------- الألعاب ---------- */
+(function games() {
+  function el(id) { return document.getElementById(id); }
+  var quizCard = el("game-quiz");
+  if (!quizCard) return;
+
+  var SPORTS = [
+    { id: "football", name: "كورة قدم", icon: "football", qs: [
+      { q: "كام لاعب في فريق الكورة جوه الملعب؟", a: ["١٠", "١١", "١٢", "٩"], c: 1 },
+      { q: "الشوط الواحد كام دقيقة؟", a: ["٣٠", "٤٠", "٤٥", "٦٠"], c: 2 },
+      { q: "مين أكتر منتخب كسب كأس العالم؟", a: ["البرازيل", "ألمانيا", "إيطاليا", "الأرجنتين"], c: 0 },
+      { q: "كأس العالم ٢٠٢٢ اتلعب فين؟", a: ["روسيا", "قطر", "البرازيل", "فرنسا"], c: 1 },
+      { q: "مصر كسبت كأس أمم أفريقيا كام مرة؟", a: ["٣", "٥", "٧", "٩"], c: 2 }
+    ]},
+    { id: "basket", name: "كرة سلة", icon: "basket", qs: [
+      { q: "كام لاعب في فريق السلة جوه الملعب؟", a: ["٤", "٥", "٦", "٧"], c: 1 },
+      { q: "السلة على ارتفاع كام متر من الأرض؟", a: ["٢٫٥", "٣٫٠٥", "٣٫٥", "٤"], c: 1 },
+      { q: "الرمية من ورا الخط بتحسب كام نقطة؟", a: ["١", "٢", "٣", "٤"], c: 2 },
+      { q: "الفريق لازم يرمي الكورة في كام ثانية؟", a: ["١٨", "٢٤", "٣٠", "٤٥"], c: 1 },
+      { q: "أشهر دوري كرة سلة في العالم؟", a: ["NBA", "الدوري المصري", "EuroLeague", "الدوري الإسباني"], c: 0 }
+    ]},
+    { id: "swim", name: "سباحة", icon: "swim", qs: [
+      { q: "أنواع السباحة الأساسية في البطولات كام نوع؟", a: ["٢", "٣", "٤", "٥"], c: 2 },
+      { q: "حوض السباحة الأولمبي طوله كام متر؟", a: ["٢٥", "٤٠", "٥٠", "١٠٠"], c: 2 },
+      { q: "أسرع نوع سباحة في البطولات؟", a: ["الحرة", "الظهر", "الصدر", "الفراشة"], c: 0 },
+      { q: "أول حاجة بتتعلمها في السباحة؟", a: ["الغطس", "الطفو", "السرعة", "القفز من العالي"], c: 1 },
+      { q: "السباحة بتقوّي إيه أكتر؟", a: ["العضلات كلها والتنفس", "الرجلين بس", "الإيدين بس", "الظهر بس"], c: 0 }
+    ]},
+    { id: "karate", name: "كاراتيه", icon: "karate", qs: [
+      { q: "الكاراتيه أصلها من أي بلد؟", a: ["الصين", "اليابان", "كوريا", "تايلاند"], c: 1 },
+      { q: "الكاراتيه بيعتمد على إيه أكتر؟", a: ["الضربات بالإيد والرجل", "الرفع والرمي", "السباحة", "الجري"], c: 0 },
+      { q: "الأرضية اللي بيتدرب عليها اسمها إيه؟", a: ["التاتامي", "الريـنج", "الحلبة", "الملعب"], c: 0 },
+      { q: "الحزام الأسود معناه إيه؟", a: ["مبتدئ", "مستوى متقدم", "حكم", "مدرب بس"], c: 1 },
+      { q: "الكاراتيه دخل الأولمبياد في دورة إيه؟", a: ["ريو ٢٠١٦", "طوكيو ٢٠٢٠", "لندن ٢٠١٢", "باريس ٢٠٢٤"], c: 1 }
+    ]},
+    { id: "kick", name: "كيك بوكس", icon: "kick", qs: [
+      { q: "الكيك بوكس بيمزج بين إيه؟", a: ["الملاكمة والركلات", "السباحة والجري", "المصارعة والرمي", "الجمباز والرقص"], c: 0 },
+      { q: "الماتش بيتلعب فين؟", a: ["الريـنج", "التاتامي", "حوض السباحة", "الملعب"], c: 0 },
+      { q: "اللاعب بيلبس إيه في إيده؟", a: ["قفاز", "حزام", "خوذة بس", "جوانتي سلك"], c: 0 },
+      { q: "الماتش بيتقسم لكام جولة عادة؟", a: ["١", "٢", "٣", "٦"], c: 2 },
+      { q: "الكيك بوكس بيفيد في إيه؟", a: ["اللياقة والدفاع عن النفس", "القراءة", "السباحة بس", "المرونة بس"], c: 0 }
+    ]},
+    { id: "judo", name: "جودو", icon: "judo", qs: [
+      { q: "الجودو أصلها من أي بلد؟", a: ["اليابان", "البرازيل", "فرنسا", "روسيا"], c: 0 },
+      { q: "كلمة جودو معناها إيه؟", a: ["الطريق اللين", "القوة الغاشمة", "السرعة", "المصارعة الحرة"], c: 0 },
+      { q: "اللاعب بيلبس إيه في الجودو؟", a: ["بدلة جي", "مايوه", "تيشيرت وشورت", "بدلة رسمية"], c: 0 },
+      { q: "لما ترمي الخصم على ضهره بتاخد إيه؟", a: ["إيبون (نقطة كاملة)", "نص نقطة", "إنذار", "ولا حاجة"], c: 0 },
+      { q: "الجودو دخلت الأولمبياد سنة كام؟", a: ["١٩٦٤", "١٩٨٠", "١٩٩٢", "٢٠٠٠"], c: 0 }
+    ]},
+    { id: "gym", name: "جمباز", icon: "gym", qs: [
+      { q: "الجمباز بيعتمد على إيه أكتر؟", a: ["المرونة والتوازن", "القوة الغاشمة", "السرعة بس", "السباحة"], c: 0 },
+      { q: "الجهاز اللي بيتعلق فيه اللاعب ويتأرجح؟", a: ["العقلة", "التاتامي", "الريـنج", "الحبل"], c: 0 },
+      { q: "أرضية الجمباز مساحتها كام متر؟", a: ["٨×٨", "١٠×١٠", "١٢×١٢", "١٤×١٤"], c: 2 },
+      { q: "الجمباز موجود في الأولمبياد من سنة؟", a: ["١٨٩٦", "١٩٢٠", "١٩٥٢", "١٩٨٠"], c: 0 },
+      { q: "من أجهزة الجمباز الرجالي؟", a: ["المتوازي", "الحبل", "الطوق", "الكرة"], c: 0 }
+    ]},
+    { id: "taekwondo", name: "تايكوندو", icon: "taekwondo", qs: [
+      { q: "التايكوندو أصلها من أي بلد؟", a: ["كوريا", "اليابان", "الصين", "تايلاند"], c: 0 },
+      { q: "أكتر حاجة بتميز التايكوندو؟", a: ["الركلات", "الرفع والرمي", "السباحة", "الجمباز"], c: 0 },
+      { q: "اللاعب بيلبس إيه؟", a: ["دوبوك وحزام", "بدلة سباحة", "مايوه", "تيشيرت بس"], c: 0 },
+      { q: "التايكوندو دخلت الأولمبياد سنة كام؟", a: ["١٩٨٨", "١٩٩٦", "٢٠٠٠", "٢٠٠٨"], c: 2 },
+      { q: "كلمة تايكوندو معناها إيه؟", a: ["طريقة القدم واليد", "القتال الحر", "القوة", "الدفاع بس"], c: 0 }
+    ]},
+    { id: "tt", name: "تنس طاولة", icon: "tabletennis", qs: [
+      { q: "الجيم الواحد في تنس الطاولة لحد كام نقطة؟", a: ["٧", "١١", "١٥", "٢١"], c: 1 },
+      { q: "ارتفاع طاولة تنس الطاولة كام؟", a: ["٦٦ سم", "٧٦ سم", "٨٦ سم", "٩٦ سم"], c: 1 },
+      { q: "المضرب بيلبس عليه إيه؟", a: ["روبر (مطاط)", "قماش", "خشب بس", "بلاستيك"], c: 0 },
+      { q: "لون الكرة في البطولات؟", a: ["أبيض أو برتقالي", "أزرق", "أحمر", "أخضر"], c: 0 },
+      { q: "تنس الطاولة رياضة أولمبية من سنة؟", a: ["١٩٨٨", "١٩٩٢", "١٩٦٤", "٢٠٠٠"], c: 0 }
+    ]},
+    { id: "boxing", name: "ملاكمة", icon: "boxing", qs: [
+      { q: "الملاكمة بتعتمد على إيه أكتر؟", a: ["اللكم بالإيد", "الركلات", "الرمي", "الجري"], c: 0 },
+      { q: "الجولة في الملاكمة كام دقيقة؟", a: ["٢", "٣", "٤", "٥"], c: 1 },
+      { q: "أقصى عدد جولات في الماتشات الاحترافية؟", a: ["٨", "١٠", "١٢", "١٥"], c: 2 },
+      { q: "الملاكم بيكسب بالنقط أو بـ؟", a: ["الضربة القاضية", "الانسحاب", "الوقت", "التعادل"], c: 0 },
+      { q: "الملاكمة دخلت الأولمبياد سنة كام؟", a: ["١٩٠٤", "١٩٢٨", "١٩٦٠", "١٩٧٦"], c: 0 }
+    ]}
+  ];
+
+  var AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR_DIGITS[+d]; }); }
+  function icon(name, cls) {
+    return '<svg class="ic ' + (cls || "") + '" aria-hidden="true"><use href="#ic-' + name + '"></use></svg>';
+  }
+  function store(key, val) {
+    try {
+      if (val === undefined) return window.localStorage.getItem(key);
+      window.localStorage.setItem(key, val);
+    } catch (e) { return null; }
+  }
+
+  var inner = el("quiz-inner");
+  var current = null, qs = [], qi = 0, qscore = 0, locked = false;
+
+  function renderPicker() {
+    current = null;
+    var html = '<div class="game-top"><span>اختار رياضتك</span><span>' +
+      (store("haramain_quiz_best_mix") ? "أفضل نتيجة في الخلط: " + ar(store("haramain_quiz_best_mix")) + " من ١٠" : "") +
+      "</span></div><div class=\"sport-grid\">";
+    for (var i = 0; i < SPORTS.length; i++) {
+      var s = SPORTS[i];
+      var best = store("haramain_quiz_best_" + s.id);
+      html += '<button class="sport-chip" type="button" data-sport="' + s.id + '">' +
+        icon(s.icon) + "<span>" + s.name + "</span>" +
+        (best ? '<small>أفضل: ' + ar(best) + "/٥</small>" : "") + "</button>";
+    }
+    html += "</div>" +
+      '<div class="game-actions"><button class="btn btn-primary" type="button" id="quiz-mix">العب خلط كل الرياضات (١٠ أسئلة)</button></div>';
+    inner.innerHTML = html;
+    var chips = inner.querySelectorAll(".sport-chip");
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].addEventListener("click", function (e) {
+        startQuiz(e.currentTarget.getAttribute("data-sport"));
+      });
+    }
+    el("quiz-mix").addEventListener("click", function () { startQuiz("mix"); });
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function startQuiz(sportId) {
+    if (sportId === "mix") {
+      var pool = [];
+      for (var i = 0; i < SPORTS.length; i++) {
+        for (var j = 0; j < SPORTS[i].qs.length; j++) {
+          var item = SPORTS[i].qs[j];
+          pool.push({ q: item.q, a: item.a, c: item.c, sport: SPORTS[i].name });
+        }
+      }
+      qs = shuffle(pool).slice(0, 10);
+      current = { id: "mix", name: "خلط كل الرياضات", icon: "trophy", total: 10 };
+    } else {
+      for (var k = 0; k < SPORTS.length; k++) {
+        if (SPORTS[k].id === sportId) {
+          current = { id: SPORTS[k].id, name: SPORTS[k].name, icon: SPORTS[k].icon, total: SPORTS[k].qs.length };
+          qs = SPORTS[k].qs;
+        }
+      }
+    }
+    qi = 0; qscore = 0;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var item = qs[qi];
+    locked = false;
+    var html = '<div class="game-top"><span>' + icon(current.icon, "ic-sm") + " " + current.name + " — سؤال " + ar(qi + 1) + " من " + ar(qs.length) +
+      '</span><span>النقط: ' + ar(qscore) + '</span></div>' +
+      '<p class="game-q">' + item.q + "</p><div class=\"game-opts\">";
+    for (var i = 0; i < item.a.length; i++) {
+      html += '<button class="game-opt" type="button" data-i="' + i + '">' + item.a[i] + "</button>";
+    }
+    html += "</div>";
+    inner.innerHTML = html;
+    var btns = inner.querySelectorAll(".game-opt");
+    for (var b = 0; b < btns.length; b++) btns[b].addEventListener("click", onAnswer);
+  }
+
+  function onAnswer(e) {
+    if (locked) return;
+    locked = true;
+    var picked = +e.currentTarget.getAttribute("data-i");
+    var item = qs[qi];
+    var btns = inner.querySelectorAll(".game-opt");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (+btns[i].getAttribute("data-i") === item.c) btns[i].classList.add("ok");
+    }
+    if (picked === item.c) qscore++; else e.currentTarget.classList.add("bad");
+    setTimeout(function () {
+      qi++;
+      if (qi < qs.length) renderQuestion(); else renderEnd();
+    }, 750);
+  }
+
+  function renderEnd() {
+    var key = "haramain_quiz_best_" + current.id;
+    var best = parseInt(store(key) || "0", 10);
+    if (qscore > best) { store(key, String(qscore)); best = qscore; }
+    var total = qs.length;
+    var msg = qscore === total ? "بطل! جاوبت كل حاجة صح 🏆"
+      : qscore >= total - 1 ? "تمام جدًا، قريب من الكامل 👏"
+      : qscore >= Math.ceil(total / 2) ? "مش وحش، جرب تاني 💪"
+      : "جرب تاني، هتظبط المرة الجاية 🙂";
+    inner.innerHTML = '<div class="game-end">' +
+      '<div class="game-top"><span>' + icon(current.icon, "ic-sm") + " " + current.name + '</span><span>أفضل نتيجة: ' + ar(best) + " من " + ar(total) + "</span></div>" +
+      '<div class="game-score">' + ar(qscore) + " / " + ar(total) + "</div>" +
+      '<p class="game-msg">' + msg + "</p>" +
+      '<div class="game-actions"><button class="btn btn-primary" type="button" id="quiz-again">العب تاني</button>' +
+      '<button class="btn btn-line" type="button" id="quiz-other">رياضة تانية</button>' +
+      '<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/?text=' +
+      encodeURIComponent("أنا جبت " + qscore + " من " + total + " في " + current.name + " على موقع مركز شباب الحرمين ⚽\nhttps://noureldinesalah510-art.github.io/alharamain/#games") +
+      '">ابعت نتيجتك</a></div></div>';
+    el("quiz-again").addEventListener("click", function () { qi = 0; qscore = 0; renderQuestion(); });
+    el("quiz-other").addEventListener("click", renderPicker);
+  }
+
+  /* ---------- لعبة الذاكرة ---------- */
+  var ICONS = ["football", "basket", "swim", "karate", "kick", "judo", "trophy", "star"];
+  var grid = el("mem-grid");
+  var first = null, second = null, moves = 0, busy = false, pairsLeft = 0;
+
+  function memoryReset() {
+    var deck = shuffle(ICONS.concat(ICONS));
+    first = second = null; moves = 0; busy = false; pairsLeft = ICONS.length;
+    el("mem-moves").textContent = "الحركات: ٠";
+    var best = store("haramain_memory_best");
+    el("mem-best").textContent = best ? "أفضل نتيجة: " + ar(best) + " حركة" : "";
+    grid.innerHTML = "";
+    for (var i = 0; i < deck.length; i++) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "mem-card";
+      card.setAttribute("data-icon", deck[i]);
+      card.setAttribute("aria-label", "كارت");
+      card.addEventListener("click", onCard);
+      grid.appendChild(card);
+    }
+  }
+
+  function onCard(e) {
+    var card = e.currentTarget;
+    if (busy || card.classList.contains("flip") || card.classList.contains("done")) return;
+    card.classList.add("flip");
+    card.innerHTML = icon(card.getAttribute("data-icon"));
+    if (!first) { first = card; return; }
+    second = card;
+    moves++;
+    el("mem-moves").textContent = "الحركات: " + ar(moves);
+    if (first.getAttribute("data-icon") === second.getAttribute("data-icon")) {
+      first.classList.add("done");
+      second.classList.add("done");
+      first = second = null;
+      pairsLeft--;
+      if (!pairsLeft) memoryWin();
+      return;
+    }
+    busy = true;
+    var a = first, b = second;
+    setTimeout(function () {
+      a.classList.remove("flip"); b.classList.remove("flip");
+      a.innerHTML = ""; b.innerHTML = "";
+      first = second = null; busy = false;
+    }, 700);
+  }
+
+  function memoryWin() {
+    var best = parseInt(store("haramain_memory_best") || "0", 10);
+    if (!best || moves < best) { store("haramain_memory_best", String(moves)); best = moves; }
+    el("mem-best").textContent = "أفضل نتيجة: " + ar(best) + " حركة";
+    var msg = document.createElement("div");
+    msg.className = "game-msg";
+    msg.style.textAlign = "center";
+    msg.style.marginTop = "12px";
+    msg.textContent = "خلصتها في " + ar(moves) + " حركة 🎉";
+    grid.parentNode.appendChild(msg);
+    setTimeout(function () {
+      if (msg.parentNode) msg.parentNode.removeChild(msg);
+    }, 4000);
+  }
+
+  var tabQuiz = el("tab-quiz"), tabMem = el("tab-memory"), memCard = el("game-memory");
+  function show(which) {
+    var isQuiz = which === "quiz";
+    quizCard.hidden = !isQuiz;
+    memCard.hidden = isQuiz;
+    tabQuiz.classList.toggle("is-on", isQuiz);
+    tabMem.classList.toggle("is-on", !isQuiz);
+    tabQuiz.setAttribute("aria-selected", isQuiz ? "true" : "false");
+    tabMem.setAttribute("aria-selected", isQuiz ? "false" : "true");
+    if (!isQuiz && !grid.children.length) memoryReset();
+  }
+  tabQuiz.addEventListener("click", function () { show("quiz"); });
+  tabMem.addEventListener("click", function () { show("memory"); });
+  el("mem-reset").addEventListener("click", memoryReset);
+
+  renderPicker();
+})();
+
+/* ---------- المسابقات + الجدول + التسجيل ---------- */
+(function extras() {
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var cfg = window.SUPABASE_CONFIG || {};
+  var S = window.SITE || {};
+  var hasDb = !!(cfg.url && cfg.anonKey);
+  var base = hasDb ? cfg.url.replace(/\/$/, "") + "/rest/v1/" : "";
+  var PHONE_INTL = "201222202696";
+
+  function apiGet(path) {
+    return fetch(base + path, {
+      headers: { apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey }
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  /* ---------- المسابقات ---------- */
+  var compSection = el("competitions"), compList = el("comp-list");
+  function renderComps(rows) {
+    if (!compSection || !compList) return;
+    rows = (rows || []).filter(function (c) { return c && c.title; });
+    if (!rows.length) { compSection.hidden = true; return; }
+    compSection.hidden = false;
+    compList.innerHTML = rows.map(function (c) {
+      var open = c.status !== "closed";
+      var ends = "";
+      if (c.ends_on) {
+        var d = new Date(c.ends_on);
+        if (!isNaN(d)) ends = d.toLocaleDateString("ar-EG", { day: "numeric", month: "long" });
+      }
+      return '<div class="comp-card">' +
+        '<div class="comp-top"><h3>' + esc(c.title) + "</h3>" +
+        '<span class="badge ' + (open ? "badge-open" : "badge-closed") + '">' + (open ? "مفتوحة" : "مقفولة") + "</span></div>" +
+        (c.details ? "<p>" + esc(c.details) + "</p>" : "") +
+        (ends ? '<p class="sub">آخر ميعاد: ' + ends + "</p>" : "") +
+        (c.winner_name ? '<p class="winner">الفائز: ' + esc(c.winner_name) + "</p>" : "") +
+        "</div>";
+    }).join("");
+  }
+  if (hasDb) {
+    apiGet("competitions?select=*&order=created_at.desc&limit=20")
+      .then(renderComps)
+      .catch(function () { if (compSection) compSection.hidden = true; });
+  } else {
+    renderComps([]);
+  }
+
+  /* ---------- الجدول ---------- */
+  var schedBody = el("sched-body");
+  function renderSched(rows) {
+    if (!schedBody) return;
+    rows = (rows || []).filter(function (r) { return r && r.activity; });
+    if (!rows.length) rows = S.schedule || [];
+    if (!rows.length) {
+      schedBody.innerHTML = '<tr><td colspan="4" class="note">الجدول هيتحدث قريب.</td></tr>';
+      return;
+    }
+    schedBody.innerHTML = rows.map(function (r) {
+      return "<tr><td>" + esc(r.day || "") + "</td><td>" + esc(r.time || "") + "</td><td>" +
+        esc(r.activity || "") + "</td><td>" + esc(r.place || "") + "</td></tr>";
+    }).join("");
+  }
+  renderSched(S.schedule || []);
+  if (hasDb) {
+    apiGet("schedule?select=*&order=sort.asc,created_at.asc&limit=60")
+      .then(function (rows) { if (rows && rows.length) renderSched(rows); })
+      .catch(function () {});
+  }
+
+  /* ---------- التسجيل ---------- */
+  var form = el("join-form");
+  if (form) {
+    var phoneLink = el("join-phone");
+    if (phoneLink && S.phone) phoneLink.setAttribute("href", "tel:" + S.phone);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = el("join-msg"), btn = el("join-btn");
+      var trap = el("j-trap");
+      if (trap && trap.value) return;
+      var data = {
+        name: el("j-name").value.trim(),
+        age: el("j-age").value.trim(),
+        phone: el("j-phone").value.trim(),
+        sport: el("j-sport").value,
+        note: el("j-note").value.trim()
+      };
+      if (!data.name || !data.phone) return;
+      var text = "طلب اشتراك في مركز شباب الحرمين\nالاسم: " + data.name +
+        (data.age ? "\nالسن: " + data.age : "") + "\nالتليفون: " + data.phone +
+        (data.sport ? "\nالرياضة: " + data.sport : "") + (data.note ? "\nملاحظات: " + data.note : "");
+      var wa = "https://wa.me/" + PHONE_INTL + "?text=" + encodeURIComponent(text);
+
+      if (!hasDb) {
+        msg.className = "ok";
+        msg.innerHTML = 'بنفتح واتساب عشان تبعت الطلب: <a href="' + wa + '" target="_blank" rel="noopener">اضغط هنا لو مش فتح</a>';
+        window.open(wa, "_blank");
+        return;
+      }
+      btn.disabled = true;
+      msg.className = "note";
+      msg.textContent = "بنبعت…";
+      fetch(base + "registrations", {
+        method: "POST",
+        headers: {
+          apikey: cfg.anonKey,
+          Authorization: "Bearer " + cfg.anonKey,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({
+          name: data.name,
+          age: data.age ? parseInt(data.age, 10) : null,
+          phone: data.phone,
+          sport: data.sport || null,
+          note: data.note || null
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        msg.className = "ok";
+        msg.innerHTML = "وصلنا طلبك. هنكلمك في مواعيد العمل. " +
+          '<a href="' + wa + '" target="_blank" rel="noopener">تحب تبعته على واتساب كمان؟</a>';
+        form.reset();
+      }).catch(function () {
+        msg.className = "err";
+        msg.innerHTML = 'مش عارفين نبعت الطلب دلوقتي. ابعته على واتساب: <a href="' + wa + '" target="_blank" rel="noopener">اضغط هنا</a>';
+      }).then(function () { btn.disabled = false; });
+    });
+  }
+
+  /* ---------- مشاركة الموقع ---------- */
+  var shareBtn = el("share-btn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      var url = location.origin + location.pathname;
+      var text = "موقع مركز شباب الحرمين — الأنشطة والمواعيد والألعاب";
+      if (navigator.share) {
+        navigator.share({ title: "مركز شباب الحرمين", text: text, url: url }).catch(function () {});
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank");
+      }
+    });
+  }
+})();
+
+/* ---------- نافذة يوتيوب (بتظهر مرة وتتقفل) ---------- */
+(function youtubePopup() {
+  var box = document.getElementById("yt-pop");
+  if (!box) return;
+  var S = window.SITE || {};
+  if (!S.youtubeUrl) return;
+  var KEY = "haramain_yt_seen";
+  var DAY = 86400000;
+  function lastSeen() {
+    try { return parseInt(window.localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) { return 0; }
+  }
+  function mark() {
+    try { window.localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  }
+  var t = document.getElementById("yt-title"), s = document.getElementById("yt-sub"), link = document.getElementById("yt-link");
+  if (t && S.youtubeTitle) t.textContent = S.youtubeTitle;
+  if (s && S.youtubeSub) s.textContent = S.youtubeSub;
+  if (link) link.href = S.youtubeUrl;
+  function close() { box.hidden = true; mark(); }
+  document.getElementById("yt-close").addEventListener("click", close);
+  if (link) link.addEventListener("click", mark);
+  if (location.hash === "#admin") return;
+  if (Date.now() - lastSeen() < 14 * DAY) return;
+  var tries = 0;
+  function tryShow() {
+    if (location.hash === "#admin") return;
+    var bar = document.getElementById("cookie-bar");
+    /* بنستنى لحد ما الزائر يقرر في رسالة الكوكيز، وبعدين بنعرض */
+    if (bar && !bar.hidden && tries < 30) { tries++; setTimeout(tryShow, 2000); return; }
+    box.hidden = false;
+  }
+  setTimeout(tryShow, 2500);
+})();
+
+/* ---------- رسالة الكوكيز ---------- */
+(function cookies() {
+  var bar = document.getElementById("cookie-bar");
+  if (!bar) return;
+  var KEY = "haramain_cookie_choice";
+
+  function loadAds(granted) {
+    /* هنا بيتحط كود شبكة الإعلانات (Adsterra) لما تتفعّل — مفيش أي كود بيتحمّل قبل الموافقة */
+    var slots = document.querySelectorAll(".ad");
+    for (var i = 0; i < slots.length; i++) {
+      slots[i].setAttribute("data-consent", granted ? "granted" : "denied");
+    }
+    window.HC_ADS_CONSENT = granted;
+  }
+
+  function read() {
+    try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function save(v) {
+    try { window.localStorage.setItem(KEY, v); } catch (e) {}
+    bar.hidden = true;
+    document.body.classList.remove("cookie-open");
+    loadAds(v === "granted");
+  }
+
+  function setHeight() {
+    document.body.style.setProperty("--cookie-h", (bar.offsetHeight || 120) + "px");
+  }
+  var choice = read();
+  if (choice) {
+    loadAds(choice === "granted");
+  } else {
+    bar.hidden = false;
+    document.body.classList.add("cookie-open");
+    setHeight();
+    window.addEventListener("resize", setHeight);
+  }
+  document.getElementById("cookie-yes").addEventListener("click", function () { save("granted"); });
+  document.getElementById("cookie-no").addEventListener("click", function () { save("denied"); });
+})();
+
+/* لوحة التحكم — نسخة مدمجة في نفس ملف الموقع، بتفتح على #admin */
+(function () {
+  var BUCKET = "photos";
+  var TABLE = "activities";
+  var COMP = "competitions";
+  var ENTRIES = "raffle_entries";
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var SQL = "create table public.activities (\n  id bigint generated by default as identity primary key,\n  title text not null,\n  tag text,\n  image_url text not null,\n  created_at timestamptz default now()\n);\n\ncreate table public.competitions (\n  id bigint generated by default as identity primary key,\n  title text not null,\n  details text,\n  ends_on date,\n  status text not null default 'open',\n  winner_name text,\n  drawn_at timestamptz,\n  created_at timestamptz default now()\n);\n\ncreate table public.raffle_entries (\n  id bigint generated by default as identity primary key,\n  competition_id bigint references public.competitions(id) on delete cascade,\n  name text not null,\n  created_at timestamptz default now()\n);\n\nalter table public.activities enable row level security;\nalter table public.competitions enable row level security;\nalter table public.raffle_entries enable row level security;\n\ncreate policy \"activities read\" on public.activities for select using (true);\ncreate policy \"activities insert\" on public.activities for insert to authenticated with check (true);\ncreate policy \"activities delete\" on public.activities for delete to authenticated using (true);\n\ncreate policy \"competitions read\" on public.competitions for select using (true);\ncreate policy \"competitions insert\" on public.competitions for insert to authenticated with check (true);\ncreate policy \"competitions update\" on public.competitions for update to authenticated using (true);\ncreate policy \"competitions delete\" on public.competitions for delete to authenticated using (true);\n\ncreate policy \"entries all\" on public.raffle_entries for all to authenticated using (true) with check (true);\n\ncreate table public.schedule (\n  id bigint generated by default as identity primary key,\n  day text not null,\n  time text,\n  activity text not null,\n  place text,\n  sort int default 0,\n  created_at timestamptz default now()\n);\n\ncreate table public.registrations (\n  id bigint generated by default as identity primary key,\n  name text not null,\n  age int,\n  phone text not null,\n  sport text,\n  note text,\n  created_at timestamptz default now()\n);\n\nalter table public.schedule enable row level security;\nalter table public.registrations enable row level security;\n\ncreate policy \"schedule read\" on public.schedule for select using (true);\ncreate policy \"schedule insert\" on public.schedule for insert to authenticated with check (true);\ncreate policy \"schedule delete\" on public.schedule for delete to authenticated using (true);\n\ncreate policy \"reg insert\" on public.registrations for insert to anon, authenticated with check (true);\ncreate policy \"reg read\" on public.registrations for select to authenticated using (true);\ncreate policy \"reg delete\" on public.registrations for delete to authenticated using (true);\n\ninsert into storage.buckets (id, name, public)\nvalues ('photos', 'photos', true)\non conflict (id) do nothing;\n\ncreate policy \"photos read\" on storage.objects for select using (bucket_id = 'photos');\ncreate policy \"photos insert authed\" on storage.objects for insert to authenticated with check (bucket_id = 'photos');";
+
+  function openAdmin() {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el.id !== "admin-app" && el.tagName !== "SCRIPT" && el.tagName !== "STYLE") el.hidden = true;
+    });
+    var panel = document.getElementById("admin-app");
+    if (panel) panel.hidden = false;
+
+    var app = document.getElementById("admin-root");
+    var cfg = window.SUPABASE_CONFIG || {};
+
+    if (!cfg.url || !cfg.anonKey) {
+      app.innerHTML =
+        '<div class="panel">' +
+        "<h2>لوحة التحكم محتاجة ربط قاعدة بيانات</h2>" +
+        '<p class="note">الموقع شغال عادي من غيرها. عشان تضيف أنشطة ومسابقات وتسحب أسماء من الموبايل، محتاجين قاعدة بيانات مجانية (Supabase):</p>' +
+        '<div class="note">' +
+        "• افتح supabase.com واعمل حساب مجاني (بجيميل).<br>" +
+        "• اعمل مشروع جديد (New project) واختار اسم وأي باسورد للقاعدة.<br>" +
+        "• من القائمة: SQL Editor ← New query، الصق الكود اللي تحت واضغط Run.<br>" +
+        "• من Settings ← API: انسخ Project URL و anon public key، وابعتهم." +
+        "</div>" +
+        "<pre>" + esc(SQL) + "</pre>" +
+        "</div>";
+      return;
+    }
+
+    loadSdk(function () {
+      var client = window.supabase.createClient(cfg.url, cfg.anonKey);
+      client.auth.getSession().then(function (res) {
+        var session = res.data && res.data.session;
+        if (session) dashboard(client, app); else loginView(client, app);
+      });
+      client.auth.onAuthStateChange(function (_e, session) {
+        if (session) dashboard(client, app); else loginView(client, app);
+      });
+    });
+  }
+
+  function loadSdk(done) {
+    if (window.supabase) return done();
+    var s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
+    s.onload = done;
+    document.body.appendChild(s);
+  }
+
+  function loginView(client, app) {
+    app.innerHTML =
+      '<div class="panel">' +
+      "<h2>تسجيل الدخول</h2>" +
+      '<p class="note">اكتب بريدك، وهنبعتلك رابط دخول على الإيميل.</p>' +
+      '<form id="login-form">' +
+      '<div class="field"><label for="email">البريد</label>' +
+      '<input id="email" type="email" required placeholder="name@example.com" dir="ltr"></div>' +
+      '<button class="btn-sm primary" type="submit">ابعتلي رابط الدخول</button>' +
+      "</form>" +
+      '<p id="login-msg" class="note"></p>' +
+      "</div>";
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = document.getElementById("email").value.trim();
+      var msg = document.getElementById("login-msg");
+      msg.textContent = "بنجهز الرابط…";
+      client.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname + "#admin" } })
+        .then(function (res) {
+          msg.className = res.error ? "err" : "ok";
+          msg.textContent = res.error ? "حصلت مشكلة: " + res.error.message
+            : "بعتنالك رابط على " + email + ". افتح الإيميل واضغط الرابط.";
+        });
+    });
+  }
+
+  function dashboard(client, app) {
+    window.__adminClient = client;
+    app.innerHTML =
+      '<div class="admin-tabs">' +
+      '<button class="btn-sm primary" data-tab="act" type="button">الأنشطة</button>' +
+      '<button class="btn-sm" data-tab="comp" type="button">المسابقات</button>' +
+      '<button class="btn-sm" data-tab="draw" type="button">السحب</button>' +
+      '<button class="btn-sm" data-tab="sched" type="button">الجدول</button>' +
+      '<button class="btn-sm" data-tab="regs" type="button">التسجيلات</button>' +
+      "</div>" +
+      '<div id="tab-act"></div><div id="tab-comp" hidden></div><div id="tab-draw" hidden></div>' +
+      '<div id="tab-sched" hidden></div><div id="tab-regs" hidden></div>' +
+      '<div class="panel"><button class="btn-sm danger" id="logout" type="button">تسجيل الخروج</button></div>';
+
+    document.getElementById("logout").addEventListener("click", function () {
+      client.auth.signOut().then(function () { location.hash = ""; location.reload(); });
+    });
+
+    var tabs = app.querySelectorAll(".admin-tabs [data-tab]");
+    Array.prototype.forEach.call(tabs, function (b) {
+      b.addEventListener("click", function () {
+        var want = b.getAttribute("data-tab");
+        Array.prototype.forEach.call(tabs, function (x) { x.classList.remove("primary"); });
+        b.classList.add("primary");
+        document.getElementById("tab-act").hidden = want !== "act";
+        document.getElementById("tab-comp").hidden = want !== "comp";
+        document.getElementById("tab-draw").hidden = want !== "draw";
+        document.getElementById("tab-sched").hidden = want !== "sched";
+        document.getElementById("tab-regs").hidden = want !== "regs";
+        if (want === "comp") loadComps();
+        if (want === "draw") loadDraw();
+        if (want === "sched") loadSched();
+        if (want === "regs") loadRegs();
+      });
+    });
+
+    activitiesTab(client);
+    compsTab(client);
+    drawTab(client);
+    schedTab(client);
+    regsTab(client);
+    loadComps();
+    loadDraw();
+    loadSched();
+    loadRegs();
+  }
+
+  /* ---------- الأنشطة ---------- */
+  function activitiesTab(client) {
+    var box = document.getElementById("tab-act");
+    box.innerHTML =
+      '<div class="panel">' +
+      "<h2>إضافة نشاط</h2>" +
+      '<form id="add-form">' +
+      '<div class="field"><label for="title">اسم النشاط</label><input id="title" required placeholder="مثال: دورة كرة قدم للناشئين"></div>' +
+      '<div class="field"><label for="tag">التصنيف (اختياري)</label><input id="tag" placeholder="رياضة / ثقافة / فنون"></div>' +
+      '<div class="field"><label for="photo">صورة من الموبايل</label><input id="photo" type="file" accept="image/*" required></div>' +
+      '<button class="btn-sm primary" type="submit" id="save-btn">حفظ النشاط</button>' +
+      '<p id="add-msg" class="note"></p>' +
+      "</form>" +
+      "</div>" +
+      '<div class="panel"><h2>الأنشطة المنشورة</h2><ul class="list" id="list"><li class="note">بنحمّل…</li></ul><p class="note" id="count"></p></div>';
+
+    document.getElementById("add-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = document.getElementById("save-btn");
+      var msg = document.getElementById("add-msg");
+      var title = document.getElementById("title").value.trim();
+      var tag = document.getElementById("tag").value.trim();
+      var file = document.getElementById("photo").files[0];
+      if (!title || !file) return;
+      btn.disabled = true;
+      msg.className = "note";
+      msg.textContent = "بنرفع الصورة…";
+      var ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+      var path = "a-" + Date.now() + "." + ext;
+      client.storage.from(BUCKET).upload(path, file, { cacheControl: "31536000", upsert: false })
+        .then(function (up) {
+          if (up.error) throw up.error;
+          var pub = client.storage.from(BUCKET).getPublicUrl(path);
+          return client.from(TABLE).insert({ title: title, tag: tag || null, image_url: pub.data.publicUrl });
+        })
+        .then(function (ins) {
+          if (ins && ins.error) throw ins.error;
+          msg.className = "ok";
+          msg.textContent = "تم الحفظ. الصورة ظهرت في الموقع.";
+          document.getElementById("add-form").reset();
+          loadList();
+        })
+        .catch(function (err) {
+          msg.className = "err";
+          msg.textContent = "مشكلة: " + (err.message || err);
+        })
+        .then(function () { btn.disabled = false; });
+    });
+
+    function loadList() {
+      var list = document.getElementById("list");
+      client.from(TABLE).select("*").order("created_at", { ascending: false }).limit(60).then(function (res) {
+        if (res.error) {
+          list.innerHTML = '<li class="err">مشكلة في القراءة: ' + esc(res.error.message) + "</li>";
+          return;
+        }
+        var rows = res.data || [];
+        document.getElementById("count").textContent = rows.length + " نشاط منشور";
+        if (!rows.length) {
+          list.innerHTML = '<li class="note">مفيش أنشطة لسه.</li>';
+          return;
+        }
+        list.innerHTML = rows.map(function (r) {
+          return "<li>" +
+            '<img src="' + esc(r.image_url) + '" alt="">' +
+            '<span class="t">' + esc(r.title) + (r.tag ? '<span class="tag">' + esc(r.tag) + "</span>" : "") + "</span>" +
+            '<button class="btn-sm danger" data-del="' + r.id + '">حذف</button>' +
+            "</li>";
+        }).join("");
+        Array.prototype.forEach.call(list.querySelectorAll("[data-del]"), function (b) {
+          b.addEventListener("click", function () {
+            if (!confirm("تحذف النشاط ده؟")) return;
+            client.from(TABLE).delete().eq("id", b.getAttribute("data-del")).then(function () { loadList(); });
+          });
+        });
+      });
+    }
+    loadList();
+  }
+
+  /* ---------- المسابقات ---------- */
+  function compsTab(client) {
+    var box = document.getElementById("tab-comp");
+    box.innerHTML =
+      '<div class="panel">' +
+      "<h2>مسابقة جديدة</h2>" +
+      '<form id="comp-form">' +
+      '<div class="field"><label for="c-title">اسم المسابقة</label><input id="c-title" required placeholder="مثال: مسابقة أفضل صورة رياضية"></div>' +
+      '<div class="field"><label for="c-details">التفاصيل (اختياري)</label><textarea id="c-details" rows="3" placeholder="شروط الاشتراك وجوائز المسابقة"></textarea></div>' +
+      '<div class="field"><label for="c-ends">آخر ميعاد (اختياري)</label><input id="c-ends" type="date"></div>' +
+      '<button class="btn-sm primary" type="submit">أضف المسابقة</button>' +
+      '<p id="comp-msg" class="note"></p>' +
+      "</form>" +
+      "</div>" +
+      '<div class="panel"><h2>المسابقات</h2><ul class="list" id="comp-list"><li class="note">بنحمّل…</li></ul></div>';
+
+    document.getElementById("comp-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = document.getElementById("comp-msg");
+      var title = document.getElementById("c-title").value.trim();
+      var details = document.getElementById("c-details").value.trim();
+      var ends = document.getElementById("c-ends").value;
+      if (!title) return;
+      msg.className = "note";
+      msg.textContent = "بنحفظ…";
+      client.from(COMP).insert({ title: title, details: details || null, ends_on: ends || null, status: "open" })
+        .then(function (res) {
+          if (res.error) throw res.error;
+          msg.className = "ok";
+          msg.textContent = "تمت الإضافة. المسابقة ظهرت في الموقع.";
+          document.getElementById("comp-form").reset();
+          loadComps(); loadDraw();
+        })
+        .catch(function (err) {
+          msg.className = "err";
+          msg.textContent = "مشكلة: " + (err.message || err);
+        });
+    });
+  }
+
+  function loadComps() {
+    var list = document.getElementById("comp-list");
+    if (!list) return;
+    var client = window.__adminClient;
+    if (!client) return;
+    client.from(COMP).select("*").order("created_at", { ascending: false }).limit(50).then(function (res) {
+      if (res.error) {
+        list.innerHTML = '<li class="err">مشكلة في القراءة: ' + esc(res.error.message) + "</li>";
+        return;
+      }
+      var rows = res.data || [];
+      if (!rows.length) {
+        list.innerHTML = '<li class="note">مفيش مسابقات لسه.</li>';
+        return;
+      }
+      list.innerHTML = rows.map(function (r) {
+        var open = r.status !== "closed";
+        return "<li>" +
+          '<span class="t">' + esc(r.title) +
+          '<span class="tag">' + (open ? "مفتوحة" : "مقفولة") + "</span>" +
+          (r.winner_name ? '<span class="tag">الفائز: ' + esc(r.winner_name) + "</span>" : "") +
+          "</span>" +
+          '<button class="btn-sm" data-toggle="' + r.id + '" data-status="' + (open ? "closed" : "open") + '">' + (open ? "اقفل" : "افتح") + "</button>" +
+          '<button class="btn-sm danger" data-cdel="' + r.id + '">حذف</button>' +
+          "</li>";
+      }).join("");
+      Array.prototype.forEach.call(list.querySelectorAll("[data-toggle]"), function (b) {
+        b.addEventListener("click", function () {
+          client.from(COMP).update({ status: b.getAttribute("data-status") }).eq("id", b.getAttribute("data-toggle"))
+            .then(function () { loadComps(); });
+        });
+      });
+      Array.prototype.forEach.call(list.querySelectorAll("[data-cdel]"), function (b) {
+        b.addEventListener("click", function () {
+          if (!confirm("تحذف المسابقة وأسماء المشتركين فيها؟")) return;
+          client.from(COMP).delete().eq("id", b.getAttribute("data-cdel")).then(function () { loadComps(); loadDraw(); });
+        });
+      });
+    });
+  }
+
+  /* ---------- السحب ---------- */
+  function drawTab(client) {
+    var box = document.getElementById("tab-draw");
+    box.innerHTML =
+      '<div class="panel">' +
+      "<h2>سحب المسابقة</h2>" +
+      '<p class="note">اختار المسابقة، والصق أسماء المشتركين (اسم في كل سطر)، وبعدين اضغط اسحب. السحب بيتم مرة واحدة واسم الفائز بيظهر في الموقع.</p>' +
+      '<div class="field"><label for="d-comp">المسابقة</label><select id="d-comp"></select></div>' +
+      '<div class="field"><label for="d-names">أسماء المشتركين</label><textarea id="d-names" rows="5" placeholder="محمد أحمد\nعلي حسن\nسارة محمود"></textarea></div>' +
+      '<button class="btn-sm primary" id="d-add" type="button">أضف الأسماء</button> ' +
+      '<button class="btn-sm" id="d-clear" type="button">مسح أسماء المسابقة</button>' +
+      '<p id="d-msg" class="note"></p>' +
+      '<p class="note" id="d-count"></p>' +
+      '<div id="d-result"></div>' +
+      "</div>" +
+      '<div class="panel"><h2>السحب</h2><button class="btn-sm primary" id="d-draw" type="button">اسحب الفائز الآن</button></div>';
+
+    document.getElementById("d-add").addEventListener("click", function () {
+      var msg = document.getElementById("d-msg");
+      var cid = document.getElementById("d-comp").value;
+      var raw = document.getElementById("d-names").value;
+      var names = raw.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (!cid) { msg.className = "err"; msg.textContent = "اختار المسابقة الأول."; return; }
+      if (!names.length) { msg.className = "err"; msg.textContent = "مفيش أسماء."; return; }
+      msg.className = "note";
+      msg.textContent = "بنضيف " + names.length + " اسم…";
+      client.from(ENTRIES).insert(names.map(function (n) { return { competition_id: cid, name: n }; }))
+        .then(function (res) {
+          if (res.error) throw res.error;
+          msg.className = "ok";
+          msg.textContent = "تمت إضافة " + names.length + " اسم.";
+          document.getElementById("d-names").value = "";
+          updateCount();
+        })
+        .catch(function (err) {
+          msg.className = "err";
+          msg.textContent = "مشكلة: " + (err.message || err);
+        });
+    });
+
+    document.getElementById("d-clear").addEventListener("click", function () {
+      var cid = document.getElementById("d-comp").value;
+      var msg = document.getElementById("d-msg");
+      if (!cid) return;
+      if (!confirm("تمسح كل أسماء المسابقة دي؟")) return;
+      client.from(ENTRIES).delete().eq("competition_id", cid).then(function () {
+        msg.className = "ok";
+        msg.textContent = "اتمسحت.";
+        updateCount();
+      });
+    });
+
+    document.getElementById("d-draw").addEventListener("click", function () {
+      var cid = document.getElementById("d-comp").value;
+      var msg = document.getElementById("d-msg");
+      var out = document.getElementById("d-result");
+      if (!cid) { msg.className = "err"; msg.textContent = "اختار المسابقة الأول."; return; }
+      client.from(ENTRIES).select("name").eq("competition_id", cid).then(function (res) {
+        if (res.error) { msg.className = "err"; msg.textContent = "مشكلة: " + res.error.message; return; }
+        var names = (res.data || []).map(function (r) { return r.name; });
+        if (!names.length) { msg.className = "err"; msg.textContent = "مفيش أسماء للمسابقة دي."; return; }
+        var winner = pickRandom(names);
+        out.innerHTML = '<div class="draw-box"><div class="note">بنلف على الأسماء…</div><div class="draw-name" id="draw-name">…</div></div>';
+        var el = document.getElementById("draw-name");
+        var spins = 0;
+        var iv = setInterval(function () {
+          spins++;
+          el.textContent = names[Math.floor(Math.random() * names.length)];
+          if (spins > 14) {
+            clearInterval(iv);
+            el.textContent = winner;
+            client.from(COMP).update({ winner_name: winner, drawn_at: new Date().toISOString(), status: "closed" }).eq("id", cid)
+              .then(function (u) {
+                if (u && u.error) {
+                  msg.className = "err";
+                  msg.textContent = "الفائز: " + winner + " — بس مش اتسجل في الموقع: " + u.error.message;
+                  return;
+                }
+                msg.className = "ok";
+                msg.textContent = "الفائز اتسجل وظهر في الموقع.";
+                loadComps();
+              });
+          }
+        }, 110);
+      });
+    });
+
+    function updateCount() {
+      var cid = document.getElementById("d-comp").value;
+      var c = document.getElementById("d-count");
+      if (!cid) { c.textContent = ""; return; }
+      client.from(ENTRIES).select("id", { count: "exact", head: true }).eq("competition_id", cid).then(function (res) {
+        c.textContent = "عدد الأسماء في المسابقة: " + (res.count == null ? "؟" : res.count);
+      });
+    }
+    box.__updateCount = updateCount;
+
+    var sel = document.getElementById("d-comp");
+    sel.addEventListener("change", function () {
+      updateCount();
+      document.getElementById("d-result").innerHTML = "";
+    });
+  }
+
+  function loadDraw() {
+    var sel = document.getElementById("d-comp");
+    if (!sel) return;
+    var client = window.__adminClient;
+    if (!client) return;
+    client.from(COMP).select("id,title,status,winner_name").order("created_at", { ascending: false }).limit(50).then(function (res) {
+      var rows = res.data || [];
+      sel.innerHTML = rows.length
+        ? rows.map(function (r) {
+            return '<option value="' + r.id + '">' + esc(r.title) + (r.winner_name ? " (تم السحب)" : "") + "</option>";
+          }).join("")
+        : '<option value="">مفيش مسابقات — ضيف مسابقة الأول</option>';
+      var box = document.getElementById("tab-draw");
+      if (box && box.__updateCount) box.__updateCount();
+    });
+  }
+
+
+  /* ---------- جدول الأنشطة ---------- */
+  function schedTab(client) {
+    var box = document.getElementById("tab-sched");
+    box.innerHTML =
+      '<div class="panel">' +
+      "<h2>إضافة للجدول</h2>" +
+      '<form id="sch-form">' +
+      '<div class="field"><label for="s-day">اليوم</label><input id="s-day" required placeholder="السبت"></div>' +
+      '<div class="field"><label for="s-time">الوقت</label><input id="s-time" placeholder="٦ م – ٧ م"></div>' +
+      '<div class="field"><label for="s-act">النشاط</label><input id="s-act" required placeholder="تدريب كرة قدم للناشئين"></div>' +
+      '<div class="field"><label for="s-place">المكان (اختياري)</label><input id="s-place" placeholder="الملعب"></div>' +
+      '<button class="btn-sm primary" type="submit">أضف للجدول</button>' +
+      '<p id="sch-msg" class="note"></p>' +
+      "</form>" +
+      "</div>" +
+      '<div class="panel"><h2>الجدول المنشور</h2><ul class="list" id="sch-list"><li class="note">بنحمّل…</li></ul></div>';
+
+    document.getElementById("sch-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = document.getElementById("sch-msg");
+      msg.className = "note";
+      msg.textContent = "بنحفظ…";
+      client.from("schedule").insert({
+        day: document.getElementById("s-day").value.trim(),
+        time: document.getElementById("s-time").value.trim() || null,
+        activity: document.getElementById("s-act").value.trim(),
+        place: document.getElementById("s-place").value.trim() || null
+      }).then(function (res) {
+        if (res.error) throw res.error;
+        msg.className = "ok";
+        msg.textContent = "اتضاف للجدول.";
+        document.getElementById("sch-form").reset();
+        loadSched();
+      }).catch(function (err) {
+        msg.className = "err";
+        msg.textContent = "مشكلة: " + (err.message || err);
+      });
+    });
+  }
+
+  function loadSched() {
+    var list = document.getElementById("sch-list");
+    var client = window.__adminClient;
+    if (!list || !client) return;
+    client.from("schedule").select("*").order("sort", { ascending: true }).order("created_at", { ascending: true }).limit(100).then(function (res) {
+      if (res.error) {
+        list.innerHTML = '<li class="err">مشكلة في القراءة: ' + esc(res.error.message) + "</li>";
+        return;
+      }
+      var rows = res.data || [];
+      if (!rows.length) {
+        list.innerHTML = '<li class="note">مفيش صفوف في الجدول. الموقع بيعرض الجدول الافتراضي.</li>';
+        return;
+      }
+      list.innerHTML = rows.map(function (r) {
+        return "<li><span class=\"t\">" + esc(r.day) + " — " + esc(r.activity) +
+          (r.time ? ' <span class="tag">' + esc(r.time) + "</span>" : "") +
+          (r.place ? ' <span class="tag">' + esc(r.place) + "</span>" : "") + "</span>" +
+          '<button class="btn-sm danger" data-sdel="' + r.id + '">حذف</button></li>';
+      }).join("");
+      Array.prototype.forEach.call(list.querySelectorAll("[data-sdel]"), function (b) {
+        b.addEventListener("click", function () {
+          client.from("schedule").delete().eq("id", b.getAttribute("data-sdel")).then(function () { loadSched(); });
+        });
+      });
+    });
+  }
+
+  /* ---------- التسجيلات ---------- */
+  function regsTab(client) {
+    var box = document.getElementById("tab-regs");
+    box.innerHTML =
+      '<div class="panel"><h2>طلبات الاشتراك</h2>' +
+      '<p class="note">الطلبات اللي بتوصل من فورم الموقع. الأسماء والأرقام دي مش بتظهر على الموقع.</p>' +
+      '<ul class="list" id="reg-list"><li class="note">بنحمّل…</li></ul>' +
+      '<p class="note" id="reg-count"></p></div>';
+  }
+
+  function loadRegs() {
+    var list = document.getElementById("reg-list");
+    var client = window.__adminClient;
+    if (!list || !client) return;
+    client.from("registrations").select("*").order("created_at", { ascending: false }).limit(100).then(function (res) {
+      if (res.error) {
+        list.innerHTML = '<li class="err">مشكلة في القراءة: ' + esc(res.error.message) + "</li>";
+        return;
+      }
+      var rows = res.data || [];
+      document.getElementById("reg-count").textContent = rows.length + " طلب";
+      if (!rows.length) {
+        list.innerHTML = '<li class="note">مفيش طلبات لسه.</li>';
+        return;
+      }
+      list.innerHTML = rows.map(function (r) {
+        var d = r.created_at ? new Date(r.created_at).toLocaleDateString("ar-EG") : "";
+        return "<li><span class=\"t\">" + esc(r.name) +
+          (r.age ? ' <span class="tag">' + esc(r.age) + " سنة</span>" : "") +
+          (r.sport ? ' <span class="tag">' + esc(r.sport) + "</span>" : "") +
+          '<br><a href="tel:' + esc(r.phone) + '" dir="ltr">' + esc(r.phone) + "</a>" +
+          (r.note ? " — " + esc(r.note) : "") +
+          '<br><small class="note">' + esc(d) + "</small></span>" +
+          '<button class="btn-sm danger" data-rdel="' + r.id + '">حذف</button></li>';
+      }).join("");
+      Array.prototype.forEach.call(list.querySelectorAll("[data-rdel]"), function (b) {
+        b.addEventListener("click", function () {
+          if (!confirm("تحذف الطلب ده؟")) return;
+          client.from("registrations").delete().eq("id", b.getAttribute("data-rdel")).then(function () { loadRegs(); });
+        });
+      });
+    });
+  }
+
+  /* سحب عشوائي حقيقي (crypto) بدل Math.random */
+  function pickRandom(arr) {
+    var n = arr.length;
+    if (n === 1) return arr[0];
+    var limit = Math.floor(4294967296 / n) * n;
+    var buf = new Uint32Array(1);
+    var v;
+    do {
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(buf);
+      else buf[0] = Math.floor(Math.random() * 4294967296);
+      v = buf[0];
+    } while (v >= limit);
+    return arr[v % n];
+  }
+
+  if (location.hash === "#admin") openAdmin();
+  window.addEventListener("hashchange", function () {
+    if (location.hash === "#admin") openAdmin();
+  });
 })();
 
 </script>
