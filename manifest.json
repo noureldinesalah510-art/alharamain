@@ -1,0 +1,33 @@
+{
+  "name": "لوحة تحكم مركز شباب الحرمين",
+  "short_name": "لوحة التحكم",
+  "description": "إدارة موقع مركز شباب الحرمين: الأنشطة، المسابقات، السحب، الجدول، والتسجيلات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7fafd",
+  "theme_color": "#1366ac",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
