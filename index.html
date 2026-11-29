@@ -717,11 +717,11 @@ body.lb-open{overflow:hidden}
       <p><strong>مفيش حسابات للزوار:</strong> الموقع مش بيعمل حسابات للناس، ومش بيطلب منك تسجل دخول.</p>
 
       <h3>إحصائيات الزيارات</h3>
-      <p>بنعد زيارات الموقع عشان نعرف إيه اللي بيهمك. بنسجل رقم عشوائي بيتخزن في متصفحك (مش مربوط باسمك ولا برقمك)، والدولة بشكل تقريبي، والقسم اللي فتحته، وهل ضغطت على زرار اشتراك اليوتيوب. <strong>مش بنخزن IP ولا اسمك ولا أي بيانات شخصية</strong> في الإحصائيات دي، وبتظهر لإدارة المركز بس كأرقام مجمعة.</p>
+      <p>بنعد زيارات الموقع عشان نعرف إيه اللي بيهمك، <strong>بس بعد ما توافق على الكوكيز</strong>. لو رفضت، مفيش أي حاجة بتتسجل ومفيش أي إحصائيات بتتبعت. لما توافق، بنسجل رقم عشوائي بيتخزن في متصفحك (مش مربوط باسمك ولا برقمك)، والدولة بشكل تقريبي، والقسم اللي فتحته، وهل ضغطت على زرار اشتراك اليوتيوب. <strong>مش بنخزن IP ولا اسمك ولا أي بيانات شخصية</strong> في الإحصائيات دي، وبتظهر لإدارة المركز بس كأرقام مجمعة. ولو مسحت بيانات المتصفح أو رجعت رفضت، التتبع بيقف وبيتمسح الرقم العشوائي مع باقي بيانات الموقع.</p>
 
       <h3>الإعلانات والكوكيز</h3>
       <p>الموقع بيعرض إعلانات من شبكة <strong>Adsterra</strong>. الشبكة دي وشركاؤها بيحطوا كوكيز ويقرأوها في المتصفح عشان يعرضوا إعلانات ويقيسوا عدد المشاهدات والنقرات، وممكن يستخدموا بيانات التصفح (زي الصفحات اللي تزورها) عشان يختاروا إعلانات مناسبة.</p>
-      <p>أول ما تدخل الموقع بتظهرلك رسالة كوكيز. لو اخترت "رفض الإعلانات"، بنشيل كود الإعلانات من الصفحة، وبتكمل تستخدم الموقع عادي من غير إعلانات مخصصة. تقدر تغيّر اختيارك في أي وقت بمسح بيانات الموقع من المتصفح.</p>
+      <p>أول ما تدخل الموقع بتظهرلك رسالة كوكيز. لو اخترت "رفض"، بنشيل كود الإعلانات من الصفحة وبنوقف إحصائيات الزيارات خالص، وبتكمل تستخدم الموقع عادي. تقدر تغيّر اختيارك في أي وقت بمسح بيانات الموقع من المتصفح.</p>
 
       <h3>فيسبوك ويوتيوب</h3>
       <p>فيه أقسام في الموقع بتحمّل محتوى من صفحة المركز على فيسبوك وقناة يوتيوب. الأقسام دي بتتواصل مع سيرفرات فيسبوك ويوتيوب، ولو انت مسجل دخول هناك ممكن يستخدموا الكوكيز بتاعتهم. استخدامك لفيسبوك ويوتيوب ليه سياساتهم هم، مش سياسة الموقع.</p>
@@ -759,10 +759,10 @@ body.lb-open{overflow:hidden}
 </footer>
 
 <div class="cookie-bar" id="cookie-bar" hidden role="region" aria-label="كوكيز">
-  <p>الموقع بيستخدم كوكيز من شبكة الإعلانات (Adsterra) عشان يعرض إعلانات، ومن فيسبوك ويوتيوب في الأقسام بتاعتهم. تقدر ترفض الإعلانات وتكمل التصفح عادي. <a href="#privacy">التفاصيل في سياسة الخصوصية</a>.</p>
+  <p>الموقع بيستخدم كوكيز للإعلانات (Adsterra) ولإحصائيات الزيارات المجهولة، ومن فيسبوك ويوتيوب في الأقسام بتاعتهم. لو رفضت، بنشيل الإعلانات وبنوقف عد الزيارات، وبتكمل التصفح عادي. <a href="#privacy">التفاصيل في سياسة الخصوصية</a>.</p>
   <div class="cookie-actions">
     <button class="cookie-btn yes" id="cookie-yes" type="button">موافق</button>
-    <button class="cookie-btn no" id="cookie-no" type="button">رفض الإعلانات</button>
+    <button class="cookie-btn no" id="cookie-no" type="button">رفض</button>
   </div>
 </div>
 
@@ -1781,6 +1781,31 @@ window.SUPABASE_CONFIG = {
   setTimeout(tryShow, 2500);
 })();
 
+/* ---------- بوابة الموافقة على الكوكيز ---------- */
+/* كل حاجة بتتبع الزائر (رقم المتصفح، الدولة، الإحصائيات) بتبدأ من هنا وبعد الموافقة بس */
+window.HC_CONSENT = (function () {
+  var KEY = "haramain_cookie_choice";
+  var state = null; /* null = لسه ما اختارش، true = وافق، false = رفض */
+  var subs = [];
+  try { var v = window.localStorage.getItem(KEY); if (v) state = (v === "granted"); } catch (e) {}
+  return {
+    get: function () { return state; },
+    set: function (granted) {
+      state = !!granted;
+      /* الرفض بيقفل الباب خالص: مفيش أي حاجة بتتتبع */
+      if (!state) { subs.length = 0; return; }
+      var list = subs.slice();
+      subs.length = 0;
+      for (var i = 0; i < list.length; i++) { try { list[i](true); } catch (e) {} }
+    },
+    onGrant: function (fn) {
+      if (state === true) { try { fn(true); } catch (e) {} return; }
+      if (state === false) return;
+      subs.push(fn);
+    }
+  };
+})();
+
 /* ---------- رسالة الكوكيز ---------- */
 (function cookies() {
   var bar = document.getElementById("cookie-bar");
@@ -1844,6 +1869,7 @@ window.SUPABASE_CONFIG = {
     try { window.localStorage.setItem(KEY, v); } catch (e) {}
     bar.hidden = true;
     document.body.classList.remove("cookie-open");
+    if (window.HC_CONSENT) window.HC_CONSENT.set(v === "granted");
     loadAds(v === "granted");
   }
 
@@ -1865,50 +1891,70 @@ window.SUPABASE_CONFIG = {
 
 
 /* ---------- إحصائيات الزيارات (بدون IP ولا بيانات شخصية) ---------- */
+/* مفيش رقم متصفح ومفيش استعلام دولة ومفيش أي إرسال قبل ما الزائر يوافق على الكوكيز */
 (function tracking() {
   var cfg = window.SUPABASE_CONFIG || {};
   if (!cfg.url || !cfg.anonKey || location.protocol.indexOf("http") !== 0 || location.hash === "#admin") return;
-  var vid = "";
-  try {
-    vid = localStorage.getItem("hm_vid") || "";
-    if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("hm_vid", vid); }
-  } catch (e) { vid = "x" + Math.random().toString(36).slice(2); }
-  var country = null;
-  function ready() {
-    if (country !== null) return Promise.resolve(country);
-    var done = false;
-    return new Promise(function (res) {
-      var t = setTimeout(function () { if (!done) { done = true; country = ""; res(""); } }, 2500);
-      fetch("https://www.cloudflare.com/cdn-cgi/trace").then(function (r) { return r.text(); }).then(function (txt) {
-        var m = /^loc=([A-Z]{2})$/m.exec(txt);
-        if (!done) { done = true; clearTimeout(t); country = m ? m[1] : ""; res(country); }
-      }).catch(function () { if (!done) { done = true; clearTimeout(t); country = ""; res(""); } });
-    });
-  }
-  function send(kind, path) {
-    ready().then(function (c) {
-      fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/rpc/track_event", {
-        method: "POST", keepalive: true,
-        headers: { apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey, "Content-Type": "application/json" },
-        body: JSON.stringify({ p_kind: kind, p_path: path, p_visitor: vid, p_country: c || null })
-      }).catch(function () {});
-    });
-  }
-  send("view", "/");
-  var seen = {};
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting && e.target.id && !seen[e.target.id]) { seen[e.target.id] = 1; send("section", "#" + e.target.id); }
+  var started = false;
+
+  function start() {
+    if (started) return;
+    started = true;
+
+    var vid = "";
+    try {
+      vid = localStorage.getItem("hm_vid") || "";
+      if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("hm_vid", vid); }
+    } catch (e) { vid = "x" + Math.random().toString(36).slice(2); }
+
+    var country = null;
+    function ready() {
+      if (country !== null) return Promise.resolve(country);
+      var done = false;
+      return new Promise(function (res) {
+        var t = setTimeout(function () { if (!done) { done = true; country = ""; res(""); } }, 2500);
+        fetch("https://www.cloudflare.com/cdn-cgi/trace").then(function (r) { return r.text(); }).then(function (txt) {
+          var m = /^loc=([A-Z]{2})$/m.exec(txt);
+          if (!done) { done = true; clearTimeout(t); country = m ? m[1] : ""; res(country); }
+        }).catch(function () { if (!done) { done = true; clearTimeout(t); country = ""; res(""); } });
       });
-    }, { threshold: 0.3 });
-    Array.prototype.forEach.call(document.querySelectorAll("main section[id], body > section[id]"), function (s) { io.observe(s); });
+    }
+
+    function send(kind, path) {
+      ready().then(function (c) {
+        fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/rpc/track_event", {
+          method: "POST", keepalive: true,
+          headers: { apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey, "Content-Type": "application/json" },
+          body: JSON.stringify({ p_kind: kind, p_path: path, p_visitor: vid, p_country: c || null })
+        }).catch(function () {});
+      });
+    }
+
+    send("view", "/");
+
+    var seen = {};
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && e.target.id && !seen[e.target.id]) { seen[e.target.id] = 1; send("section", "#" + e.target.id); }
+        });
+      }, { threshold: 0.3 });
+      Array.prototype.forEach.call(document.querySelectorAll("main section[id], body > section[id]"), function (s) { io.observe(s); });
+    }
+
+    var yt = document.getElementById("yt-link");
+    if (yt) yt.addEventListener("click", function () { send("yt_click", "/"); });
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="youtube.com/@"], a[href*="sub_confirmation"]'), function (a) {
+      a.addEventListener("click", function () { send("yt_click", "/"); });
+    });
   }
-  var yt = document.getElementById("yt-link");
-  if (yt) yt.addEventListener("click", function () { send("yt_click", "/"); });
-  Array.prototype.forEach.call(document.querySelectorAll('a[href*="youtube.com/@"], a[href*="sub_confirmation"]'), function (a) {
-    a.addEventListener("click", function () { send("yt_click", "/"); });
-  });
+
+  if (window.HC_CONSENT) {
+    window.HC_CONSENT.onGrant(start);
+  } else {
+    /* احتياطي: لو البوابة مش موجودة لأي سبب */
+    try { if (window.localStorage.getItem("haramain_cookie_choice") === "granted") start(); } catch (e) {}
+  }
 })();
 
 /* لوحة التحكم — نسخة مدمجة في نفس ملف الموقع، بتفتح على #admin */
@@ -2914,7 +2960,7 @@ window.SUPABASE_CONFIG = {
     var box = document.getElementById("tab-stats");
     box.innerHTML =
       '<div class="panel"><h2>إحصائيات الموقع</h2>' +
-      '<p class="note">بتتحسب من غير ما نخزن أي اسم أو IP. الدولة تقريبية.</p>' +
+      '<p class="note">بتتحسب من غير ما نخزن أي اسم أو IP. الدولة تقريبية. والأرقام دي من الزوار اللي وافقوا على الكوكيز بس، فالعدد أقل من كل اللي دخلوا الموقع.</p>' +
       '<div class="stats">' +
       statCard("st-tv", "زيارات النهارده", ["M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"]) +
       statCard("st-tu", "زوّار النهارده", ["M12 4.2a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8z", "M5.2 20c0-3.2 3-5.4 6.8-5.4s6.8 2.2 6.8 5.4"]) +
