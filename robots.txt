@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://noureeldinesalah510-art.github.io/alharamain/sitemap.xml
