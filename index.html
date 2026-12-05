@@ -481,7 +481,10 @@ body.lb-open{overflow:hidden}
 .pl-sub{font-size:15px;margin:20px 0 8px;color:var(--blue-ink)}
 .note.err{color:#b42318}
 .rep{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
-.rep-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rep-head{display:flex;align-items:center;gap:11px}
+.rep-id{display:flex;flex-direction:column;min-width:0}
+.rep-photo{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #dbe7f3;background:#eef4fa}
+.rep-photo-ph{width:54px;height:54px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:var(--blue);background:#eaf2fb;border:2px solid #dbe7f3}
 .rep-name{font-size:19px;font-weight:800;color:var(--blue-ink)}
 .rep-meta{font-size:12.5px;color:var(--ink-2);margin-top:3px}
 .rep-avg{display:flex;align-items:baseline;gap:7px;margin:12px 0 6px}
@@ -2264,10 +2267,19 @@ window.HC_CONSENT = (function () {
         return '<div class="rep-row"><span>' + dateTxt(e.at) + "</span><span>" + fmt(e.avg) + " من 5</span></div>";
       }).join("") + "</div>" : "";
 
+    var ph = "";
+    if (p.photo) {
+      ph = '<img class="rep-photo" src="' + esc(p.photo) + '" alt="صورة ' + esc(p.name) +
+        '" loading="lazy" onerror="this.style.display=\'none\'">';
+    } else {
+      var ini = String(p.name || "").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("");
+      ph = '<span class="rep-photo-ph" aria-hidden="true">' + esc(ini) + "</span>";
+    }
     return '<div class="rep">' +
-      '<div class="rep-head"><span class="rep-name">' + esc(p.name) + "</span>" +
+      '<div class="rep-head">' + ph +
+      '<div class="rep-id"><span class="rep-name">' + esc(p.name) + "</span>" +
       '<span class="rep-meta">رقم العضوية ' + esc(p.no) + (p.sport ? " · " + esc(p.sport) : "") +
-      (p.level ? " · " + esc(p.level) : "") + "</span></div>" +
+      (p.level ? " · " + esc(p.level) : "") + "</span></div></div>" +
       (p.coach ? '<div class="rep-meta">المدرب: ' + esc(p.coach) + "</div>" : "") +
       (lastEv
         ? '<div class="rep-avg"><b>' + fmt(d.latest) + '</b><span>من 5 — تقييم ' + dateTxt(lastEv.at) + "</span></div>" + bars
@@ -2369,6 +2381,348 @@ window.HC_CONSENT = (function () {
         say("مشكلة في الاتصال. جرب تاني.", "err");
       });
   });
+})();
+
+/* ================= استيراد اللاعبين من ملف إكسل/CSV ================= */
+(function () {
+  "use strict";
+
+  var COLS = [
+    ["photo_url",      /(صوره|photo|image|img|رابط الصوره)/],
+    ["guardian_phone", /(تليفون|هاتف|موبايل|phone|mobile|tel)/],
+    ["guardian_name",  /(ولي|ولى|الاب|guardian|parent)/],
+    ["coach",          /(مدرب|كوتش|coach)/],
+    ["membership_no",  /(عضوي|membership|^no$|^id$|number)/],
+    ["birth_year",     /(ميلاد|birth|year)/],
+    ["level",          /(مستوي|مستوي|level)/],
+    ["sport",          /(رياض|لعبه|sport)/],
+    ["notes",          /(ملاحظ|note)/],
+    ["full_name",      /(اسم|name)/]
+  ];
+  var LABEL = {
+    full_name: "الاسم", membership_no: "رقم العضوية", sport: "الرياضة",
+    birth_year: "سنة الميلاد", level: "المستوى", coach: "المدرب",
+    guardian_name: "ولي الأمر", guardian_phone: "تليفون", notes: "ملاحظات",
+    photo_url: "صورة"
+  };
+
+  function norm(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function mapHeaders(hdr) {
+    var out = {};
+    (hdr || []).forEach(function (h, i) {
+      var n = norm(h);
+      if (!n) return;
+      for (var k = 0; k < COLS.length; k++) {
+        var key = COLS[k][0];
+        if (out[key] === undefined && COLS[k][1].test(n)) { out[key] = i; return; }
+      }
+    });
+    return out;
+  }
+
+  /* ---------- ZIP ---------- */
+  function unzipIndex(buf) {
+    var u8 = new Uint8Array(buf), dv = new DataView(buf);
+    var eocd = -1;
+    for (var i = u8.length - 22; i >= 0 && i > u8.length - 66000; i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("الملف مش إكسل صحيح");
+    var count = dv.getUint16(eocd + 10, true);
+    var off = dv.getUint32(eocd + 16, true);
+    var files = {};
+    for (var n = 0; n < count; n++) {
+      if (off + 46 > u8.length || dv.getUint32(off, true) !== 0x02014b50) break;
+      var method = dv.getUint16(off + 10, true);
+      var csize = dv.getUint32(off + 20, true);
+      var nameLen = dv.getUint16(off + 28, true);
+      var extraLen = dv.getUint16(off + 30, true);
+      var cmtLen = dv.getUint16(off + 32, true);
+      var lho = dv.getUint32(off + 42, true);
+      var name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nameLen));
+      files[name] = { method: method, csize: csize, lho: lho };
+      off += 46 + nameLen + extraLen + cmtLen;
+    }
+    return { u8: u8, dv: dv, files: files };
+  }
+
+  function rawEntry(z, name) {
+    var f = z.files[name];
+    if (!f) return null;
+    var nl = z.dv.getUint16(f.lho + 26, true), el = z.dv.getUint16(f.lho + 28, true);
+    var start = f.lho + 30 + nl + el;
+    return { bytes: z.u8.subarray(start, start + f.csize), method: f.method };
+  }
+
+  function inflateRaw(bytes) {
+    if (typeof DecompressionStream === "undefined") {
+      return Promise.reject(new Error("متصفح قديم، حدّث كروم"));
+    }
+    var s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(s).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+
+  function readEntry(z, name) {
+    var e = rawEntry(z, name);
+    if (!e) return Promise.resolve("");
+    var p = e.method === 0 ? Promise.resolve(e.bytes) : inflateRaw(e.bytes);
+    return p.then(function (u8) { return new TextDecoder("utf-8").decode(u8); });
+  }
+
+  function colIndex(ref) {
+    var m = /^([A-Z]+)/.exec(ref || "");
+    if (!m) return -1;
+    var s = m[1], n = 0;
+    for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64);
+    return n - 1;
+  }
+
+  function sheetToRows(xml, sst) {
+    var doc = new DOMParser().parseFromString(xml, "application/xml");
+    var rEls = doc.getElementsByTagName("row");
+    var out = [];
+    for (var i = 0; i < rEls.length; i++) {
+      var cells = rEls[i].getElementsByTagName("c");
+      var row = [];
+      for (var j = 0; j < cells.length; j++) {
+        var c = cells[j], idx = colIndex(c.getAttribute("r"));
+        if (idx < 0) idx = row.length;
+        var t = c.getAttribute("t"), val = "";
+        if (t === "inlineStr") {
+          var is = c.getElementsByTagName("t");
+          val = is.length ? is[0].textContent : "";
+        } else {
+          var v = c.getElementsByTagName("v");
+          var raw = v.length ? v[0].textContent : "";
+          if (t === "s") val = sst[parseInt(raw, 10)] || "";
+          else val = raw;
+        }
+        row[idx] = val;
+      }
+      out.push(row);
+    }
+    return out;
+  }
+
+  function readXlsx(buf) {
+    var z;
+    try { z = unzipIndex(buf); } catch (e) { return Promise.reject(e); }
+    var sheetName = z.files["xl/worksheets/sheet1.xml"] ? "xl/worksheets/sheet1.xml" : null;
+    if (!sheetName) {
+      Object.keys(z.files).some(function (k) {
+        if (/^xl\/worksheets\/.*\.xml$/.test(k)) { sheetName = k; return true; }
+        return false;
+      });
+    }
+    if (!sheetName) return Promise.reject(new Error("مفيش شيت في الملف"));
+    return Promise.all([readEntry(z, sheetName), readEntry(z, "xl/sharedStrings.xml")])
+      .then(function (res) {
+        var sst = [];
+        if (res[1]) {
+          var sdoc = new DOMParser().parseFromString(res[1], "application/xml");
+          var sis = sdoc.getElementsByTagName("si");
+          for (var i = 0; i < sis.length; i++) {
+            var ts = sis[i].getElementsByTagName("t"), s = "";
+            for (var k = 0; k < ts.length; k++) s += ts[k].textContent;
+            sst.push(s);
+          }
+        }
+        return sheetToRows(res[0], sst);
+      });
+  }
+
+  /* ---------- CSV ---------- */
+  function parseCsv(text) {
+    text = text.replace(/^\uFEFF/, "");
+    var firstLine = text.split(/\r?\n/)[0] || "";
+    var delim = ",";
+    var counts = { ",": 0, ";": 0, "\t": 0 };
+    for (var i = 0; i < firstLine.length; i++) if (counts[firstLine[i]] !== undefined) counts[firstLine[i]]++;
+    Object.keys(counts).forEach(function (d) { if (counts[d] > counts[delim]) delim = d; });
+    var rows = [], row = [], cell = "", q = false;
+    for (var p = 0; p < text.length; p++) {
+      var ch = text[p];
+      if (q) {
+        if (ch === '"') { if (text[p + 1] === '"') { cell += '"'; p++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === delim) { row.push(cell); cell = ""; }
+      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (ch !== "\r") cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  /* ---------- تحويل الصفوف ---------- */
+  function toRecords(grid) {
+    var headerIdx = -1;
+    for (var i = 0; i < grid.length; i++) {
+      var filled = (grid[i] || []).filter(function (x) { return String(x == null ? "" : x).trim() !== ""; });
+      if (filled.length >= 2) { headerIdx = i; break; }
+    }
+    if (headerIdx < 0) throw new Error("مفيش عناوين أعمدة في الملف");
+    var map = mapHeaders(grid[headerIdx]);
+    if (map.full_name === undefined && map.membership_no === undefined) {
+      throw new Error("مش لاقي عمود «الاسم» ولا «رقم العضوية». نزّل النموذج واملا فيه.");
+    }
+    var recs = [];
+    for (var r = headerIdx + 1; r < grid.length; r++) {
+      var line = grid[r] || [];
+      var empty = line.every(function (x) { return String(x == null ? "" : x).trim() === ""; });
+      if (empty) continue;
+      var rec = { row: r + 1 };
+      Object.keys(map).forEach(function (k) {
+        var v = line[map[k]];
+        rec[k] = v == null ? "" : String(v).trim();
+      });
+      recs.push(rec);
+    }
+    return { map: map, records: recs };
+  }
+
+  function cleanRecords(recs) {
+    var seen = {};
+    return recs.map(function (r) {
+      var out = { row: r.row };
+      out.full_name = (r.full_name || "").replace(/\s+/g, " ").trim();
+      var no = String(r.membership_no || "").replace(/[^\d]/g, "");
+      out.membership_no = no ? parseInt(no, 10) : null;
+      out.sport = (r.sport || "").trim();
+      out.coach = (r.coach || "").trim();
+      out.level = (r.level || "").trim();
+      out.guardian_name = (r.guardian_name || "").trim();
+      out.guardian_phone = (r.guardian_phone || "").replace(/[^\d+]/g, "").trim();
+      out.notes_internal = (r.notes || "").trim();
+      out.photo_url = (r.photo_url || "").trim();
+      var y = String(r.birth_year || "").replace(/[^\d.]/g, "");
+      var yn = y ? parseFloat(y) : null;
+      if (yn && yn > 1900 && yn < 2100) out.birth_year = Math.round(yn);
+      else if (yn && yn > 20000 && yn < 60000) {
+        out.birth_year = new Date(Date.UTC(1899, 11, 30) + yn * 86400000).getUTCFullYear();
+      } else out.birth_year = null;
+      out.err = "";
+      if (!out.full_name || out.full_name.length < 3) out.err = "الاسم ناقص";
+      else if (!out.membership_no) out.err = "رقم العضوية ناقص أو مش رقم";
+      else if (seen[out.membership_no]) out.err = "مكرر في نفس الملف";
+      if (out.membership_no) seen[out.membership_no] = true;
+      return out;
+    });
+  }
+
+  /* ---------- نموذج إكسل ---------- */
+  var CRC_T = (function () {
+    var t = new Int32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+      t[n] = c;
+    }
+    return t;
+  })();
+  function crc32(u8) {
+    var c = -1;
+    for (var i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ -1) >>> 0;
+  }
+  function zipStore(parts) {
+    var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
+    parts.forEach(function (p) {
+      var name = enc.encode(p.name), data = enc.encode(p.data), crc = crc32(data);
+      var lh = new Uint8Array(30 + name.length);
+      var dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+      dv.setUint16(8, 0, true); dv.setUint16(10, 0, true); dv.setUint16(12, 0, true);
+      dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+      dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true);
+      lh.set(name, 30);
+      chunks.push(lh, data);
+      var cd = new Uint8Array(46 + name.length), cdv = new DataView(cd.buffer);
+      cdv.setUint32(0, 0x02014b50, true); cdv.setUint16(4, 20, true); cdv.setUint16(6, 20, true);
+      cdv.setUint16(8, 0x0800, true); cdv.setUint16(10, 0, true);
+      cdv.setUint32(16, crc, true); cdv.setUint32(20, data.length, true); cdv.setUint32(24, data.length, true);
+      cdv.setUint16(28, name.length, true); cdv.setUint32(42, offset, true);
+      cd.set(name, 46);
+      central.push(cd);
+      offset += lh.length + data.length;
+    });
+    var cdSize = central.reduce(function (a, c) { return a + c.length; }, 0);
+    var eocd = new Uint8Array(22), edv = new DataView(eocd.buffer);
+    edv.setUint32(0, 0x06054b50, true);
+    edv.setUint16(8, parts.length, true); edv.setUint16(10, parts.length, true);
+    edv.setUint32(12, cdSize, true); edv.setUint32(16, offset, true);
+    var all = chunks.concat(central, [eocd]);
+    var total = all.reduce(function (a, c) { return a + c.length; }, 0);
+    var out = new Uint8Array(total), pos = 0;
+    all.forEach(function (c) { out.set(c, pos); pos += c.length; });
+    return out;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function templateBlob() {
+    var HEAD = ["الاسم", "رقم العضوية", "الرياضة", "سنة الميلاد", "المستوى", "المدرب",
+                "ولي الأمر", "تليفون", "ملاحظات", "صورة"];
+    var EX = [
+      ["محمد أحمد سيد", "1042", "كرة القدم", "2012", "مبتدئ", "كابتن حسن", "أحمد سيد", "01000000001", "", ""],
+      ["يوسف خالد منصور", "1043", "كاراتيه", "2011", "متوسط", "كابتن علي", "خالد منصور", "01000000002", "", ""]
+    ];
+    function rowXml(r, vals) {
+      var cells = vals.map(function (v, i) {
+        var col = String.fromCharCode(65 + i);
+        return '<c r="' + col + r + '" t="inlineStr"><is><t xml:space="preserve">' + esc(v) + "</t></is></c>";
+      }).join("");
+      return '<row r="' + r + '">' + cells + "</row>";
+    }
+    var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<cols><col min="1" max="10" width="18" customWidth="1"/></cols>' +
+      "<sheetData>" + rowXml(1, HEAD) + EX.map(function (r, i) { return rowXml(i + 2, r); }).join("") +
+      "</sheetData></worksheet>";
+    var parts = [
+      { name: "[Content_Types].xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+        "</Types>" },
+      { name: "_rels/.rels", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+        "</Relationships>" },
+      { name: "xl/workbook.xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+        '<sheets><sheet name="اللاعبين" sheetId="1" r:id="rId1"/></sheets></workbook>' },
+      { name: "xl/_rels/workbook.xml.rels", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+        "</Relationships>" },
+      { name: "xl/worksheets/sheet1.xml", data: sheet }
+    ];
+    return zipStore(parts);
+  }
+
+  window.PlayerImport = {
+    LABEL: LABEL,
+    parse: function (file) {
+      var isCsv = /\.csv$/i.test(file.name) || /text\/csv|text\/plain/.test(file.type || "");
+      if (isCsv) {
+        return file.text().then(function (t) { return toRecords(parseCsv(t)); });
+      }
+      return file.arrayBuffer().then(readXlsx).then(toRecords);
+    },
+    clean: cleanRecords,
+    templateBytes: templateBlob
+  };
 })();
 
 /* لوحة التحكم — نسخة مدمجة في نفس ملف الموقع، بتفتح على #admin */
@@ -3968,6 +4322,113 @@ window.HC_CONSENT = (function () {
     return load;
   }
 
+  /* ---------- استيراد لاعبين من ملف ---------- */
+  function importPanelHtml() {
+    return '<div class="panel"><h2>استيراد لاعبين من ملف</h2>' +
+      '<p class="note">من ملف إكسل (.xlsx) أو CSV. الأعمدة: الاسم، رقم العضوية، الرياضة، سنة الميلاد، المستوى، المدرب، ولي الأمر، تليفون، ملاحظات، صورة (لينك).</p>' +
+      '<div class="row2"><button class="btn-sm" id="im-tpl" type="button">نزّل نموذج إكسل</button></div>' +
+      '<div class="field"><label for="im-file">الملف</label><input id="im-file" type="file" accept=".xlsx,.csv"></div>' +
+      '<label class="chk"><input type="checkbox" id="im-photo"> ولي الأمر موافق على نشر الصور اللي في الملف</label>' +
+      '<div id="im-prev" class="note"></div>' +
+      '<div class="row2"><button class="btn-sm primary" id="im-go" type="button" disabled>ابدأ الاستيراد</button></div>' +
+      '<div id="im-res"></div></div>';
+  }
+
+  function wireImportPanel(root, client, onDone) {
+    if (!root) return;
+    var file = root.querySelector("#im-file"), prev = root.querySelector("#im-prev");
+    var go = root.querySelector("#im-go"), res = root.querySelector("#im-res");
+    var photo = root.querySelector("#im-photo");
+    var ready = [];
+
+    root.querySelector("#im-tpl").addEventListener("click", function () {
+      try {
+        var bytes = window.PlayerImport.templateBytes();
+        var blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "نموذج-اللاعبين.xlsx";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+      } catch (e) {
+        prev.className = "err";
+        prev.textContent = "مش قادر أجهز النموذج: " + (e && e.message ? e.message : e);
+      }
+    });
+
+    file.addEventListener("change", function () {
+      ready = [];
+      go.disabled = true;
+      res.innerHTML = "";
+      var f = file.files && file.files[0];
+      if (!f) { prev.textContent = ""; return; }
+      prev.className = "note";
+      prev.textContent = "بنقرا الملف…";
+      window.PlayerImport.parse(f).then(function (out) {
+        var recs = window.PlayerImport.clean(out.records);
+        var good = recs.filter(function (r) { return !r.err; });
+        var bad = recs.filter(function (r) { return r.err; });
+        ready = good;
+        var html = '<div>الملف فيه <b>' + recs.length + '</b> صف · جاهز للاستيراد: <b>' + good.length + '</b>' +
+          (bad.length ? ' · فيهم مشكلة: <b>' + bad.length + '</b>' : '') + '</div>';
+        if (bad.length) {
+          html += '<ul class="list">' + bad.slice(0, 12).map(function (r) {
+            return '<li class="note">صف ' + r.row + ": " + esc(r.err) +
+              (r.full_name ? " — " + esc(r.full_name) : "") + "</li>";
+          }).join("") + (bad.length > 12 ? '<li class="note">و' + (bad.length - 12) + " صف كمان…</li>" : "") + "</ul>";
+        }
+        prev.className = "note";
+        prev.innerHTML = html;
+        go.disabled = good.length === 0;
+      }).catch(function (e) {
+        prev.className = "err";
+        prev.textContent = "مشكلة في الملف: " + (e && e.message ? e.message : e);
+      });
+    });
+
+    go.addEventListener("click", function () {
+      if (!ready.length) return;
+      go.disabled = true;
+      res.innerHTML = '<p class="note">بنستورد ' + ready.length + ' صف…</p>';
+      var rows = ready.map(function (r) {
+        return {
+          row: r.row, full_name: r.full_name, membership_no: r.membership_no,
+          sport: r.sport, birth_year: r.birth_year, level: r.level, coach: r.coach,
+          guardian_name: r.guardian_name, guardian_phone: r.guardian_phone,
+          notes_internal: r.notes_internal, photo_url: r.photo_url
+        };
+      });
+      client.rpc("import_players", { p_rows: rows, p_photo_ok: !!photo.checked }).then(function (r) {
+        if (r.error) throw r.error;
+        var d = r.data || {};
+        if (!d.ok) {
+          throw new Error(d.error === "not_allowed" ? "مش عندك صلاحية استيراد"
+            : d.error === "too_many" ? "الملف فيه أكتر من 1000 صف، قسّمه"
+            : (d.error || "فشل الاستيراد"));
+        }
+        var msg = '<p class="ok">اتضاف <b>' + d.added + "</b> لاعب" +
+          (d.skipped ? " · اتخطى <b>" + d.skipped + "</b> (أرقام موجودة قبل كده)" : "") +
+          (d.failed && d.failed.length ? " · فشل <b>" + d.failed.length + "</b>" : "") + ".</p>";
+        if (d.skipped_nos && d.skipped_nos.length) {
+          msg += '<p class="note">أرقام موجودة: ' + d.skipped_nos.slice(0, 30).join("، ") +
+            (d.skipped_nos.length > 30 ? "…" : "") + "</p>";
+        }
+        if (d.failed && d.failed.length) {
+          msg += '<ul class="list">' + d.failed.slice(0, 12).map(function (f) {
+            return '<li class="note">صف ' + f.row + ": " + esc(f.why) + "</li>";
+          }).join("") + "</ul>";
+        }
+        res.innerHTML = msg;
+        if (onDone) onDone();
+        go.disabled = false;
+      }).catch(function (e) {
+        res.innerHTML = '<p class="err">مشكلة: ' + esc(String((e && e.message) || e)) + "</p>";
+        go.disabled = false;
+      });
+    });
+  }
+
   /* ---------- جزء التقييم ---------- */
   function evalPanelHtml() {
     return '<div class="panel"><h2>تسجيل تقييم</h2>' +
@@ -4338,10 +4799,12 @@ window.HC_CONSENT = (function () {
       '<div class="seg" id="pl-seg">' +
       '<button class="seg-b on" data-seg="list" type="button">اللاعبين</button>' +
       '<button class="seg-b" data-seg="eval" type="button">تقييم</button>' +
+      '<button class="seg-b" data-seg="import" type="button">استيراد</button>' +
       '<button class="seg-b" data-seg="staff" type="button">إدارة</button>' +
       "</div>" +
       '<div id="seg-list">' + playersPanelHtml() + "</div>" +
       '<div id="seg-eval" hidden>' + evalPanelHtml() + "</div>" +
+      '<div id="seg-import" hidden>' + importPanelHtml() + "</div>" +
       '<div id="seg-staff" hidden>' + settingsHtml() + staffPanelHtml() + "</div>";
 
     var evalWired = wireEvalPanel(box.querySelector("#seg-eval"), client);
@@ -4349,11 +4812,12 @@ window.HC_CONSENT = (function () {
       go("eval");
       evalWired.pick(p);
     });
+    wireImportPanel(box.querySelector("#seg-import"), client, function () { if (reloadPlayers) reloadPlayers(); });
     wireStaffPanel(box.querySelector("#seg-staff"), client);
     wireSettings(box.querySelector("#seg-staff"), client);
 
     function go(seg) {
-      ["list", "eval", "staff"].forEach(function (s) {
+      ["list", "eval", "import", "staff"].forEach(function (s) {
         var el = box.querySelector("#seg-" + s);
         if (el) el.hidden = s !== seg;
       });
