@@ -2777,12 +2777,21 @@ window.HC_CONSENT = (function () {
 
     loadSdk(function () {
       var client = window.supabase.createClient(cfg.url, cfg.anonKey);
-      client.auth.getSession().then(function (res) {
-        var session = res.data && res.data.session;
+      // بنعيد بناء اللوحة بس لما المستخدم اللي داخل يتغير.
+      // تحديث التوكن أو رجوع الصفحة من منتقي الملفات بيعمل حدث auth،
+      // وكان بيرجّع اللوحة للتاب الأول ويضيّع الملف المختار.
+      var curUid = null;
+      function applyAuth(session) {
+        var uid = session && session.user ? session.user.id : null;
+        if (uid === curUid) return;
+        curUid = uid;
         if (session) enter(client, app); else loginView(client, app);
+      }
+      client.auth.getSession().then(function (res) {
+        applyAuth(res.data && res.data.session);
       });
       client.auth.onAuthStateChange(function (_e, session) {
-        if (session) enter(client, app); else loginView(client, app);
+        applyAuth(session);
       });
     });
   }
